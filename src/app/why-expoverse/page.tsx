@@ -222,26 +222,45 @@ export default function WhyExpoVersePage() {
                     </p>
                 </div>
                 <div className="grid md:grid-cols-2 gap-8 items-start">
-                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
-                        <AccordionItem value="item-1" className="bg-card p-4 rounded-lg">
-                            <AccordionTrigger className="font-bold text-lg">Simple and easy-to-use platform</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Yes. It adheres to the WAI-ARIA design pattern.
-                            </AccordionContent>
-                        </AccordionItem>
-                         <AccordionItem value="item-2" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Unmatched customer support</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Yes. It comes with default styles that matches the other components' aesthetics.
-                            </AccordionContent>
-                        </AccordionItem>
-                         <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Complete event management &amp; analytics</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Yes. It's animated by default, but you can disable it if you prefer.
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                    <div className="space-y-4">
+                        <Accordion type="single" collapsible defaultValue="item-1" className="w-full space-y-4">
+                            <AccordionItem value="item-1" className="bg-card p-4 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-bold text-lg hover:no-underline">One-Stop Event Management Solution</AccordionTrigger>
+                                <AccordionContent className="text-muted-foreground pt-2">
+                                ExpoVerse connects your virtual, hybrid, and in-person tools for a cohesive event and offers support throughout - from registrations to badge printing to virtual experiences to post-event analytics. We can fully integrate with your tech stack and provide unmatched value for all your event management needs.
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                        <Accordion type="single" collapsible className="w-full space-y-2">
+                            <AccordionItem value="item-1" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Complete Event &amp; Solution Customization</AccordionTrigger>
+                                <AccordionContent>Content for customization.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-2" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Unmatched Experiences for Virtual Attendees</AccordionTrigger>
+                                <AccordionContent>Content for virtual attendees.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-3" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Integrated Onsite Attendee Experience</AccordionTrigger>
+                                <AccordionContent>Content for onsite attendees.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-4" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Event-Driven Audience Intelligence</AccordionTrigger>
+                                <AccordionContent>Content for audience intelligence.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-5" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Low Learning Curve</AccordionTrigger>
+                                <AccordionContent>Content for learning curve.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-6" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">World-Class Customer Support</AccordionTrigger>
+                                <AccordionContent>Content for customer support.</AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                        <Button variant="link" className="text-accent hover:text-accent/90 px-0 font-semibold">
+                            See All Features <ChevronRight className="ml-1 h-4 w-4" />
+                        </Button>
+                    </div>
                     <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[500px]">
                         {planningImage1 && <div className="col-span-1 row-span-2 relative"><Image src={planningImage1.imageUrl} alt={planningImage1.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={planningImage1.imageHint}/></div>}
                         {planningImage2 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage2.imageUrl} alt={planningImage2.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={planningImage2.imageHint}/></div>}
