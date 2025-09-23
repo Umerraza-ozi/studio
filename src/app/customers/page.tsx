@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { findImage } from '@/lib/data';
 import { Card } from '@/components/ui/card';
-import { Quote } from 'lucide-react';
+import { Quote, ChevronRight } from 'lucide-react';
 
 const awards = [
   { id: 'award-1', name: 'G2 Leader', imageId: 'customer-award-1' },
@@ -67,9 +67,14 @@ export default function CustomersPage() {
               <p className="mt-4 text-lg text-muted-foreground">
                 We are the highest-rated virtual and hybrid event platform. Find out how we empower organizations to run unforgettable events.
               </p>
-              <Button size="lg" className="mt-6 bg-primary text-primary-foreground hover:bg-primary/90">
-                Request a Demo
-              </Button>
+              <div className="flex items-center gap-6 mt-6">
+                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  Request a Demo
+                </Button>
+                <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold">
+                  Begin Interactive Tour <ChevronRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {awards.map(award => {
