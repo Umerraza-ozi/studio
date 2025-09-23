@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { findImage } from '@/lib/data';
 import { Card } from '@/components/ui/card';
-import { Quote, ChevronRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Quote, ChevronRight, ArrowLeft, ArrowRight, Star, Triangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const awards = [
@@ -104,6 +104,14 @@ const G2AwardCard = ({ title, category, color }: { title: string, category: stri
         </div>
     );
 };
+
+const StarRating = ({ rating, className }: { rating: number, className?: string }) => (
+  <div className={`flex gap-1 ${className}`}>
+    {Array.from({ length: 5 }).map((_, i) => (
+      <Star key={i} className={`w-5 h-5 ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/50'}`} />
+    ))}
+  </div>
+);
 
 
 export default function CustomersPage() {
@@ -373,6 +381,70 @@ export default function CustomersPage() {
                   </Button>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* You Are In Good Company Section */}
+        <section className="py-24 bg-primary/5">
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">
+                  You Are In Good <span className="text-primary">Company!</span>
+                </h2>
+                <p className="text-muted-foreground mb-8">
+                  Don't just take it from us. See how our customers around the globe use ExpoVerse to build stronger relationships with their audience and change the way they do business.
+                </p>
+                <h3 className="font-bold text-xl mb-4">Ratings And Reviews</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold">Ease of Use</p>
+                    <StarRating rating={5} />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold">Customer Service</p>
+                    <StarRating rating={5} />
+                  </div>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="relative w-72 h-80">
+                  <div className="absolute -top-10 -left-10 w-full h-full bg-pink-200/50 rounded-full transform rotate-45 -z-1"></div>
+                  <div className="absolute w-full flex justify-center -top-8">
+                     <div className="bg-primary text-primary-foreground text-center py-2 px-8 font-bold text-lg rounded-t-lg shadow-lg" style={{ clipPath: 'polygon(10% 0, 90% 0, 100% 100%, 0% 100%)' }}>
+                        Review Madness
+                     </div>
+                  </div>
+                  <div className="bg-rose-500 text-white rounded-2xl shadow-2xl p-6 pt-12 text-center h-64 relative overflow-hidden flex flex-col justify-center items-center">
+                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-rose-400 to-rose-600 opacity-50"></div>
+                     <p className="text-6xl font-bold relative">4.8</p>
+                     <div className="flex justify-center my-2 relative">
+                        <StarRating rating={5} className="text-white fill-white" />
+                     </div>
+                     <div className="flex items-center justify-center gap-2 relative">
+                       <Triangle className="w-4 h-4 text-blue-300 fill-current" />
+                       <span className="font-bold text-lg text-white">Capterra</span>
+                     </div>
+                  </div>
+                  <div className="absolute bottom-[-4rem] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4rem] border-l-transparent border-r-[4rem] border-r-transparent border-t-[4rem] border-t-orange-500"></div>
+                   <div className="absolute bottom-[-4rem] left-1/2 -translate-x-1/2 w-32 h-16 bg-orange-400" style={{ clipPath: 'polygon(0 0, 100% 0, 80% 100%, 20% 100%)' }}></div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-20 grid md:grid-cols-2 gap-8">
+              <Card className="p-6 bg-card">
+                 <p className="font-bold mb-2">"Morgan F."</p>
+                 <p className="text-muted-foreground mb-4">"I really like their adaptability. They have grown with us in hybrid events and strive to meet every need we have in a platform as we grow."</p>
+                 <StarRating rating={5} />
+                 <p className="text-center mt-6 text-sm font-semibold text-muted-foreground">Director of communications and events</p>
+              </Card>
+               <Card className="p-6 bg-card">
+                 <p className="font-bold mb-2">"MaChelle B."</p>
+                 <p className="text-muted-foreground mb-4">"From set up to execution, ExpoVerse provides excellence service. The team is amazing, professional, knowledgeable and not to mention FUN to collaborate with! ISA recently held a hybrid conference in Scotland in which we utilized a mobile app to create the best experience for our in person and virtual attendees."</p>
+                 <StarRating rating={5} />
+                 <p className="text-center mt-6 text-sm font-semibold text-muted-foreground">Events Planner</p>
+              </Card>
             </div>
           </div>
         </section>
