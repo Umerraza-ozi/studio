@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract futuristic background",
+      "imageUrl": "https://images.unsplash.com/photo-1637166185518-058f5896a2e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBmdXR1cmlzdGljfGVufDB8fHx8MTc1ODU5MDg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract futuristic"
+    },
+    {
+      "id": "live-1",
+      "description": "Portrait of a woman",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg1NTQwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "live-2",
+      "description": "Portrait of a man",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg1ODI4MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "live-3",
+      "description": "Portrait of a person",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1595514191830-3e96a518989b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg1ODUxMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "live-4",
+      "description": "Portrait of a smiling man",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c21pbGluZyUyMG1hbnxlbnwwfHx8fDE3NTg1NTA4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling man"
+    },
+    {
+      "id": "promo-1",
+      "description": "Quantum computer chip",
+      "imageUrl": "https://images.unsplash.com/photo-1609151376730-f246ec0b99e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxxdWFudHVtJTIwY29tcHV0ZXJ8ZW58MHx8fHwxNzU4NTg5NjExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quantum computer"
+    },
+    {
+      "id": "promo-2",
+      "description": "Futuristic server room",
+      "imageUrl": "https://images.unsplash.com/photo-1564457461758-8ff96e439e83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzZXJ2ZXIlMjByb29tfGVufDB8fHx8MTc1ODU4NjUyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "server room"
+    },
+    {
+      "id": "promo-3",
+      "description": "AI brain interface",
+      "imageUrl": "https://images.unsplash.com/photo-1674027444484-cf52149ea050?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBSSUyMGJyYWlufGVufDB8fHx8MTc1ODU4NTMyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI brain"
+    },
+    {
+      "id": "promo-4",
+      "description": "Neon gaming setup",
+      "imageUrl": "https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnYW1pbmclMjBzZXR1cHxlbnwwfHx8fDE3NTg2MDYwNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming setup"
+    },
+    {
+      "id": "company-1",
+      "description": "Abstract quantum pattern",
+      "imageUrl": "https://images.unsplash.com/photo-1667984510031-c5670c18c1ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxxdWFudHVtJTIwcGF0dGVybnxlbnwwfHx8fDE3NTg2MTAzMjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quantum pattern"
+    },
+    {
+      "id": "company-2",
+      "description": "Abstract network lines",
+      "imageUrl": "https://images.unsplash.com/photo-1618767451283-c9705dff0874?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuZXR3b3JrJTIwbGluZXN8ZW58MHx8fHwxNzU4NjEwMzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network lines"
+    },
+    {
+      "id": "company-3",
+      "description": "Abstract AI neural network",
+      "imageUrl": "https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc1ODU5NzMwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neural network"
+    },
+    {
+      "id": "company-4",
+      "description": "Abstract gaming pixels",
+      "imageUrl": "https://images.unsplash.com/photo-1673350808686-209dc177c898?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYW1pbmclMjBwaXhlbHN8ZW58MHx8fHwxNzU4NjEwMzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming pixels"
+    },
+    {
+      "id": "company-5",
+      "description": "Abstract innovation lightbulb",
+      "imageUrl": "https://images.unsplash.com/photo-1619120049170-dd2a873e7b35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbm5vdmF0aW9uJTIwbGlnaHRidWxifGVufDB8fHx8MTc1ODYxMDMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "innovation lightbulb"
+    },
+    {
+      "id": "company-6",
+      "description": "Abstract data weave",
+      "imageUrl": "https://images.unsplash.com/photo-1746470427577-3520a681deab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkYXRhJTIwd2VhdmV8ZW58MHx8fHwxNzU4NjEwMzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data weave"
+    }
+  ]
 }
