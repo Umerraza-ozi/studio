@@ -89,6 +89,66 @@
       "description": "Abstract data weave",
       "imageUrl": "https://images.unsplash.com/photo-1746470427577-3520a681deab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkYXRhJTIwd2VhdmV8ZW58MHx8fHwxNzU4NjEwMzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "data weave"
+    },
+    {
+      "id": "customer-award-1",
+      "description": "G2 Leader Award",
+      "imageUrl": "https://images.unsplash.com/photo-1587653478919-9cdd825ea821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhd2FyZCUyMGJhZGdlfGVufDB8fHx8MTc1ODYxNTQ1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "award badge"
+    },
+    {
+      "id": "customer-award-2",
+      "description": "Users Love Us Award",
+      "imageUrl": "https://images.unsplash.com/photo-1585944374711-d6221223317b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhd2FyZCUyMGJhZGdlfGVufDB8fHx8MTc1ODYxNTQ1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "award badge"
+    },
+    {
+      "id": "customer-award-3",
+      "description": "Momentum Leader Award",
+      "imageUrl": "https://images.unsplash.com/photo-1628927013432-99ae87d89cb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhd2FyZCUyMGJhZGdlfGVufDB8fHx8MTc1ODYxNTQ1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "award badge"
+    },
+    {
+      "id": "customer-award-4",
+      "description": "High Performer Award",
+      "imageUrl": "https://images.unsplash.com/photo-1609771377023-7a7480af949a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhd2FyZCUyMGJhZGdlfGVufDB8fHx8MTc1ODYxNTQ1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "award badge"
+    },
+    {
+      "id": "customer-logo-1",
+      "description": "Company A Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "customer-logo-2",
+      "description": "Company B Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1619551734325-81aaf323686c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "customer-logo-3",
+      "description": "Company C Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1549924231-f129b911e442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "customer-logo-4",
+      "description": "Company D Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1496200186974-4293800e2c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "customer-logo-5",
+      "description": "Company E Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1496200186974-4293800e2c20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "customer-logo-6",
+      "description": "Company F Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1562783912-21ad31ee2a83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
     }
   ]
 }

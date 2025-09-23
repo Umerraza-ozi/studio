@@ -81,11 +81,12 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
   // { href: '#solutions', label: 'Solutions', icon: Briefcase },
-  { href: '#customers', label: 'Customers', icon: Users },
+  { href: '/customers', label: 'Customers', icon: Users },
   { href: '#why-vfairs', label: 'Why vFairs', icon: Sparkles },
   { href: '#resources', label: 'Resources', icon: Library },
   { href: '#booths', label: 'Booths', icon: Building },
@@ -325,24 +326,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center space-x-2">
+        <Link href="/" className="flex items-center space-x-2">
           <span className="text-2xl font-bold font-headline text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]">
             ExpoVerse
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium">
           <PlatformDropdown />
           <SolutionsDropdown />
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               className="transition-colors hover:text-primary"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -368,9 +369,9 @@ export function Header() {
             <SheetContent side="left" className="w-full max-w-xs bg-background p-6">
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between mb-8">
-                   <a href="#" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
+                   <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
                     <span className="text-2xl font-bold font-headline text-primary">ExpoVerse</span>
-                  </a>
+                  </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)}>
                     <X className="h-6 w-6" />
                     <span className="sr-only">Close menu</span>
@@ -395,7 +396,7 @@ export function Header() {
                       <span>Solutions</span>
                     </a>
                   {navLinks.map((link) => (
-                     <a
+                     <Link
                       key={link.label}
                       href={link.href}
                       onClick={() => setIsMenuOpen(false)}
@@ -403,7 +404,7 @@ export function Header() {
                     >
                       <link.icon className="h-5 w-5 text-primary" />
                       <span>{link.label}</span>
-                    </a>
+                    </Link>
                   ))}
                 </nav>
                 <div className="mt-auto space-y-4">
