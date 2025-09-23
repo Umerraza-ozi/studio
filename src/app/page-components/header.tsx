@@ -69,6 +69,7 @@ import {
   RefreshCcw,
   Youtube,
   Tractor,
+  Globe,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -296,6 +297,28 @@ const SolutionsDropdown = () => (
   </DropdownMenu>
 );
 
+const LanguageDropdown = () => {
+  const [currentLanguage, setCurrentLanguage] = useState('English');
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" className="flex items-center">
+          {currentLanguage}
+          <ChevronDown className="ml-2 h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => setCurrentLanguage('English')}>English</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setCurrentLanguage('Français')}>Français</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setCurrentLanguage('العربية')}>العربية</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setCurrentLanguage('Deutsch')}>Deutsch</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setCurrentLanguage('Español')}>Español</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -330,6 +353,7 @@ export function Header() {
           <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
             Register
           </Button>
+          <LanguageDropdown />
         </div>
 
         {/* Mobile Navigation */}
@@ -385,6 +409,7 @@ export function Header() {
                 <div className="mt-auto space-y-4">
                    <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Register</Button>
+                   <LanguageDropdown />
                 </div>
               </div>
             </SheetContent>
