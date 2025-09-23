@@ -1,4 +1,5 @@
 
+
 import { Header } from '@/app/page-components/header';
 import { Footer } from '@/app/page-components/footer';
 import Image from 'next/image';
@@ -17,14 +18,28 @@ import {
 import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/lib/shared-data';
 
 
-const investmentLogos = [
-  { id: 'award-1', name: 'G2 Leader', imageId: 'customer-award-1' },
-  { id: 'award-2', name: 'Users Love Us', imageId: 'customer-award-2' },
-  { id: 'award-3', name: 'Momentum Leader', imageId: 'customer-award-3' },
-  { id: 'award-4', name: 'High Performer', imageId: 'customer-award-4' },
-  { id: 'final-award-5', name: 'Gartner', imageId: 'final-award-5' },
-  { id: 'final-award-3', name: 'Capterra', imageId: 'final-award-3' },
+const trustedLogos = [
+  { id: 'g2-momentum-leader', name: 'Momentum Leader' },
+  { id: 'g2-leader', name: 'Leader' },
+  { id: 'g2-high-performer', name: 'High Performer' },
+  { id: 'g2-best-relationship', name: 'Best Relationship' },
+  { id: 'g2-best-support', name: 'Best Support' },
+  { id: 'gartner-peer-insights', name: 'Gartner Peer Insights' },
 ];
+
+const trustedCompanyLogos = [
+  { id: 'logo-sap', name: 'SAP' },
+  { id: 'logo-nestle', name: 'Nestle' },
+  { id: 'logo-cornell', name: 'Cornell University' },
+  { id: 'logo-abbott', name: 'Abbott' },
+  { id: 'logo-t-mobile', name: 'T-Mobile' },
+  { id: 'logo-salesforce', name: 'Salesforce' },
+  { id: 'logo-unilever', name: 'Unilever' },
+  { id: 'logo-amazon', name: 'Amazon' },
+  { id: 'logo-harbor-wholesale', name: 'Harbor Wholesale' },
+  { id: 'logo-microsoft', name: 'Microsoft' },
+];
+
 
 const standOutFeatures = [
     { icon: CheckCircle, title: 'All-in-one' },
@@ -152,26 +167,45 @@ export default function WhyExpoVersePage() {
           </div>
         </section>
 
-        {/* Investment Logos Section */}
+        {/* Trusted by Organizations Section */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 text-center">
-            <h3 className="text-muted-foreground font-semibold mb-8">INVESTMENT YOU CAN COUNT ON</h3>
-            <div className="flex flex-wrap justify-center items-center gap-8">
-              {investmentLogos.map(award => {
-                const image = findImage(award.imageId);
-                return image ? (
-                  <div key={award.id} className="flex justify-center items-center h-16">
-                    <Image
-                      src={image.imageUrl}
-                      alt={award.name}
-                      width={100}
-                      height={40}
-                      className="object-contain"
-                      data-ai-hint={image.imageHint}
-                    />
-                  </div>
-                ) : null;
-              })}
+            <h3 className="text-2xl font-bold mb-8">Trusted by top organizations &amp; recognized on G2</h3>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div className="flex flex-wrap justify-center items-center gap-4">
+                    {trustedLogos.map(award => {
+                        const image = findImage(award.id);
+                        return image ? (
+                        <div key={award.id} className="flex justify-center items-center h-28">
+                            <Image
+                            src={image.imageUrl}
+                            alt={award.name}
+                            width={120}
+                            height={120}
+                            className="object-contain"
+                            data-ai-hint={image.imageHint}
+                            />
+                        </div>
+                        ) : null;
+                    })}
+                </div>
+                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-8 items-center">
+                    {trustedCompanyLogos.map(logo => {
+                        const image = findImage(logo.id);
+                        return image ? (
+                        <div key={logo.id} className="flex justify-center items-center">
+                            <Image
+                            src={image.imageUrl}
+                            alt={logo.name}
+                            width={120}
+                            height={40}
+                            className="object-contain"
+                            data-ai-hint={image.imageHint}
+                            />
+                        </div>
+                        ) : null;
+                    })}
+                </div>
             </div>
           </div>
         </section>
@@ -202,16 +236,16 @@ export default function WhyExpoVersePage() {
                             </AccordionContent>
                         </AccordionItem>
                          <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Complete event management & analytics</AccordionTrigger>
+                            <AccordionTrigger className="font-bold text-lg">Complete event management &amp; analytics</AccordionTrigger>
                             <AccordionContent className="text-muted-foreground pt-2">
                             Yes. It's animated by default, but you can disable it if you prefer.
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>
                     <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[500px]">
-                        {planningImage1 && <div className="col-span-1 row-span-2 relative"><Image src={planningImage1.imageUrl} alt={planningImage1.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage1.imageHint}/></div>}
-                        {planningImage2 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage2.imageUrl} alt={planningImage2.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage2.imageHint}/></div>}
-                        {planningImage3 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage3.imageUrl} alt={planningImage3.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage3.imageHint}/></div>}
+                        {planningImage1 && <div className="col-span-1 row-span-2 relative"><Image src={planningImage1.imageUrl} alt={planningImage1.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={planningImage1.imageHint}/></div>}
+                        {planningImage2 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage2.imageUrl} alt={planningImage2.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={planningImage2.imageHint}/></div>}
+                        {planningImage3 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage3.imageUrl} alt={planningImage3.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={planningImage3.imageHint}/></div>}
                     </div>
                 </div>
             </div>
@@ -310,7 +344,7 @@ export default function WhyExpoVersePage() {
                         Epic Event Experiences for Audiences of All Sizes
                     </h2>
                     <p className="mt-3 text-lg text-muted-foreground">
-                        Host Conferences, Job Fairs, Product Launches, Sales & More
+                        Host Conferences, Job Fairs, Product Launches, Sales &amp; More
                     </p>
                 </div>
                  <div className="grid md:grid-cols-2 gap-8 items-start">
@@ -328,14 +362,14 @@ export default function WhyExpoVersePage() {
                             </AccordionContent>
                         </AccordionItem>
                          <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Mobile App For In-Person & Hybrid Events</AccordionTrigger>
+                            <AccordionTrigger className="font-bold text-lg">Mobile App For In-Person &amp; Hybrid Events</AccordionTrigger>
                             <AccordionContent className="text-muted-foreground pt-2">
                             Engage your attendees on the go with our fully-featured mobile event app.
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>
                      <div className="relative min-h-[400px]">
-                        {epicExperiences && <Image src={epicExperiences.imageUrl} alt={epicExperiences.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={epicExperiences.imageHint}/>}
+                        {epicExperiences && <Image src={epicExperiences.imageUrl} alt={epicExperiences.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={epicExperiences.imageHint}/>}
                     </div>
                 </div>
             </div>
@@ -491,4 +525,3 @@ export default function WhyExpoVersePage() {
     </div>
   );
 }
-
