@@ -17,7 +17,7 @@ const awards = [
 const customerLogos = [
   { id: 'logo-1', name: 'Company A', imageId: 'customer-logo-1' },
   { id: 'logo-2', name: 'Company B', imageId: 'customer-logo-2' },
-  { id: 'logo-3', nameచెంత చేర్చబడింది 'Company C', imageId: 'customer-logo-3' },
+  { id: 'logo-3', name: 'Company C', imageId: 'customer-logo-3' },
   { id: 'logo-4', name: 'Company D', imageId: 'customer-logo-4' },
   { id: 'logo-5', name: 'Company E', imageId: 'customer-logo-5' },
   { id: 'logo-6', name: 'Company F', imageId: 'customer-logo-6' },
