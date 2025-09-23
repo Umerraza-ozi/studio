@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import React from 'react';
 import {
   Menu,
   X,
@@ -83,6 +84,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { Input } from '@/components/ui/input';
 
 const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
@@ -204,6 +206,68 @@ const solutionsSections = {
   ],
 };
 
+const mostSearchedTerms = [
+  'Badge Printing',
+  'In-person Trade Show',
+  'Event Lead Capture',
+  'Virtual Job Fair',
+  'Mobile Event App',
+  'Event Registration',
+  'Virtual Events',
+];
+
+const SearchBar = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+  const [animationClass, setAnimationClass] = useState('');
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setAnimationClass('animate-slide-down');
+    } else if (animationClass) { // Only animate-out if it has animated-in
+      setAnimationClass('animate-slide-up');
+    }
+  }, [isOpen, animationClass]);
+
+  if (!animationClass) return null;
+
+  return (
+    <div
+      onAnimationEnd={() => !isOpen && setAnimationClass('')}
+      className={cn(
+        'absolute top-full left-0 w-full bg-background shadow-md border-b',
+        animationClass
+      )}
+    >
+      <div className="container mx-auto px-4 py-8">
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            placeholder="Search for any event solution..."
+            className="w-full text-base h-14 pl-12 pr-12"
+          />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="absolute right-2 top-1/2 -translate-y-1/2"
+            onClick={onClose}
+          >
+            <X className="h-6 w-6" />
+          </Button>
+        </div>
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-muted-foreground mb-4">Most Searched:</h3>
+          <div className="flex flex-wrap gap-2">
+            {mostSearchedTerms.map(term => (
+              <Button key={term} variant="outline" size="sm" className="font-normal">
+                {term}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 
 const PlatformDropdown = () => (
   <DropdownMenu>
@@ -306,6 +370,7 @@ const LanguageDropdown = () => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex items-center">
+          <Globe className="h-4 w-4 mr-2" />
           {currentLanguage}
           <ChevronDown className="ml-2 h-4 w-4" />
         </Button>
@@ -323,6 +388,7 @@ const LanguageDropdown = () => {
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -349,7 +415,7 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center space-x-4">
-           <Button variant="ghost" size="icon">
+           <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
               <Search className="h-5 w-5" />
               <span className="sr-only">Search</span>
             </Button>
@@ -357,13 +423,17 @@ export function Header() {
             Login
           </Button>
           <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Register
+            Request a Demo
           </Button>
           <LanguageDropdown />
         </div>
 
         {/* Mobile Navigation */}
-        <div className="lg:hidden">
+        <div className="lg:hidden flex items-center gap-2">
+          <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
+              <Search className="h-5 w-5" />
+              <span className="sr-only">Search</span>
+          </Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -414,7 +484,7 @@ export function Header() {
                 </nav>
                 <div className="mt-auto space-y-4">
                    <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
-                   <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Register</Button>
+                   <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Request a Demo</Button>
                    <LanguageDropdown />
                 </div>
               </div>
@@ -422,6 +492,7 @@ export function Header() {
           </Sheet>
         </div>
       </div>
+      <SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </header>
   );
 }
