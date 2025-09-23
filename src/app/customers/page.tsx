@@ -195,8 +195,8 @@ export default function CustomersPage() {
                 We are the highest-rated virtual and hybrid event platform. Find out how we empower organizations to run unforgettable events.
               </p>
               <div className="flex items-center gap-6 mt-6">
-                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                  Request a Demo
+                <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Link href="/request-demo">Request a Demo</Link>
                 </Button>
                 <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold">
                   Begin Interactive Tour <ChevronRight className="ml-2 h-5 w-5" />
@@ -599,8 +599,8 @@ export default function CustomersPage() {
               })}
             </div>
             <div className="mt-16">
-              <Button size="lg" className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
-                Get a Personalized Demo
+              <Button size="lg" asChild className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
+                <Link href="/request-demo">Get a Personalized Demo</Link>
               </Button>
             </div>
           </div>
@@ -613,4 +613,3 @@ export default function CustomersPage() {
     </div>
   );
 }
-

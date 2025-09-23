@@ -569,8 +569,8 @@ export function Header() {
           <Button variant="outline" className="border-accent text-accent hover:bg-accent/10 hover:text-accent">
             Login
           </Button>
-          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Request a Demo
+          <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+            <Link href="/request-demo">Request a Demo</Link>
           </Button>
           <LanguageDropdown />
         </div>
@@ -657,14 +657,18 @@ export function Header() {
                         </AccordionTrigger>
                         <AccordionContent className="pl-8 text-sm">
                           <ul className="space-y-1">
-                           {Object.values(resourcesSections).flat().map((item, index) => (
+                           {Object.values(resourcesSections).flat().map((item, index) => {
+                             if (item.isSeparator) return null;
+                             const Icon = item.icon;
+                             return (
                              <li key={index}>
                               <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                <item.icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                <Icon className="h-4 w-4 text-primary flex-shrink-0" />
                                 <span>{item.title}</span>
                               </a>
                               </li>
-                            ))}
+                            );
+                           })}
                             </ul>
                         </AccordionContent>
                       </AccordionItem>
@@ -684,7 +688,9 @@ export function Header() {
                   </nav>
                   <div className="mt-auto space-y-4 pt-6">
                      <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
-                     <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Request a Demo</Button>
+                     <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                       <Link href="/request-demo">Request a Demo</Link>
+                     </Button>
                      <LanguageDropdown />
                   </div>
                 </div>
