@@ -1,6 +1,7 @@
 
 
 
+
 import { Header } from '@/app/page-components/header';
 import { Footer } from '@/app/page-components/footer';
 import Image from 'next/image';
@@ -233,29 +234,37 @@ export default function WhyExpoVersePage() {
                             </AccordionItem>
                         </Accordion>
                         <Accordion type="single" collapsible className="w-full space-y-2">
-                            <AccordionItem value="item-1" className="bg-card/50 p-3 rounded-lg border-b-0">
-                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Complete Event &amp; Solution Customization</AccordionTrigger>
-                                <AccordionContent>Content for customization.</AccordionContent>
-                            </AccordionItem>
                             <AccordionItem value="item-2" className="bg-card/50 p-3 rounded-lg border-b-0">
-                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Unmatched Experiences for Virtual Attendees</AccordionTrigger>
-                                <AccordionContent>Content for virtual attendees.</AccordionContent>
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Complete Event &amp; Solution Customization</AccordionTrigger>
+                                <AccordionContent>
+                                    Create fully branded event experiences with customizable registration pages, event websites, and virtual environments. Tailor every detail to match your brand's identity.
+                                </AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-3" className="bg-card/50 p-3 rounded-lg border-b-0">
-                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Integrated Onsite Attendee Experience</AccordionTrigger>
-                                <AccordionContent>Content for onsite attendees.</AccordionContent>
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Unmatched Experiences for Virtual Attendees</AccordionTrigger>
+                                <AccordionContent>
+                                    Engage your remote audience with immersive 3D virtual venues, interactive booths, live-streamed sessions with Q&A, and advanced networking tools like smart matchmaking.
+                                </AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-4" className="bg-card/50 p-3 rounded-lg border-b-0">
-                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Event-Driven Audience Intelligence</AccordionTrigger>
-                                <AccordionContent>Content for audience intelligence.</AccordionContent>
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Integrated Onsite Attendee Experience</AccordionTrigger>
+                                <AccordionContent>
+                                    For hybrid and in-person events, our mobile app provides seamless navigation, scheduling, and networking. Features like QR code check-in and lead capture simplify onsite logistics.
+                                </AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-5" className="bg-card/50 p-3 rounded-lg border-b-0">
-                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Low Learning Curve</AccordionTrigger>
-                                <AccordionContent>Content for learning curve.</AccordionContent>
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Event-Driven Audience Intelligence</AccordionTrigger>
+                                <AccordionContent>
+                                    Gain valuable insights with comprehensive analytics. Track attendee engagement, booth traffic, session popularity, and lead generation to measure your event's ROI.
+                                </AccordionContent>
                             </AccordionItem>
-                            <AccordionItem value="item-6" className="bg-card/50 p-3 rounded-lg border-b-0">
+                             <AccordionItem value="item-6" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Low Learning Curve</AccordionTrigger>
+                                <AccordionContent>Our platform is designed to be intuitive and user-friendly for both organizers and attendees, ensuring a smooth and hassle-free event experience for everyone involved.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-7" className="bg-card/50 p-3 rounded-lg border-b-0">
                                 <AccordionTrigger className="font-semibold text-md hover:no-underline">World-Class Customer Support</AccordionTrigger>
-                                <AccordionContent>Content for customer support.</AccordionContent>
+                                <AccordionContent>From initial planning to post-event analysis, our dedicated support team is available 24/7 to assist you, ensuring your event is a resounding success.</AccordionContent>
                             </AccordionItem>
                         </Accordion>
                         <Button variant="link" className="text-accent hover:text-accent/90 px-0 font-semibold">
@@ -380,19 +389,19 @@ export default function WhyExpoVersePage() {
                         <Accordion type="single" collapsible className="w-full space-y-2">
                             <AccordionItem value="item-2" className="bg-card/50 p-3 rounded-lg border-b-0">
                                 <AccordionTrigger className="font-semibold text-md hover:no-underline">Immersive Virtual Event Platform</AccordionTrigger>
-                                <AccordionContent>Content for Immersive Virtual Event Platform.</AccordionContent>
+                                <AccordionContent>Engage your virtual audience with stunning 3D environments, animated avatars, and interactive virtual booths that mimic a real-world experience.</AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-3" className="bg-card/50 p-3 rounded-lg border-b-0">
                                 <AccordionTrigger className="font-semibold text-md hover:no-underline">Onsite Services & Innovative Mobile App</AccordionTrigger>
-                                <AccordionContent>Content for Onsite Services & Innovative Mobile App.</AccordionContent>
+                                <AccordionContent>Bridge the gap between physical and virtual with our powerful mobile app. Features include live maps, schedules, networking, and real-time notifications for all attendees.</AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-4" className="bg-card/50 p-3 rounded-lg border-b-0">
                                 <AccordionTrigger className="font-semibold text-md hover:no-underline">Unique Networking Features</AccordionTrigger>
-                                <AccordionContent>Content for Unique Networking Features.</AccordionContent>
+                                <AccordionContent>Foster meaningful connections with AI-powered matchmaking, breakout rooms, spatial audio chat, and integrated video conferencing tools for both virtual and in-person attendees.</AccordionContent>
                             </AccordionItem>
                             <AccordionItem value="item-5" className="bg-card/50 p-3 rounded-lg border-b-0">
                                 <AccordionTrigger className="font-semibold text-md hover:no-underline">Event Marketing Tools</AccordionTrigger>
-                                <AccordionContent>Content for Event Marketing Tools.</AccordionContent>
+                                <AccordionContent>Promote your event effectively with our built-in email marketing tools, social media integration, and customizable landing pages to drive registrations and attendance.</AccordionContent>
                             </AccordionItem>
                         </Accordion>
                         <Button variant="link" className="text-accent hover:text-accent/90 px-0 font-semibold">
@@ -434,18 +443,35 @@ export default function WhyExpoVersePage() {
         {/* Want to Learn More? */}
         <section className="py-24 bg-background/50">
             <div className="container mx-auto px-4">
-                <div className="bg-card p-8 rounded-lg shadow-lg grid md:grid-cols-3 gap-8 items-center">
-                    <div className="md:col-span-2">
-                        <h2 className="text-2xl font-bold font-headline">Want To Learn More?</h2>
-                        <p className="text-muted-foreground mt-2">Get a personalized demo of the ExpoVerse platform and see how we can help you achieve your event goals.</p>
+                <div className="grid lg:grid-cols-2 gap-8 items-start">
+                    <div>
+                        <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Want To Learn More?</h2>
+                        <p className="text-muted-foreground text-lg mb-8">
+                            Our team of experts is here to help you see all the possibilities of a vFairs event. Request a demo, or browse our thought leadership to see more!
+                        </p>
+                        <Button size="lg" className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold hover:from-orange-600 hover:to-pink-600">
+                            Request A Demo
+                        </Button>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-4">
-                         <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                           Get a Demo
-                        </Button>
-                        <Button size="lg" variant="outline">
-                           Contact Sales
-                        </Button>
+                    <div className="grid sm:grid-cols-2 gap-8">
+                        <Card className="p-6 bg-card">
+                            <h3 className="font-bold text-lg mb-2">See What's Possible</h3>
+                            <p className="text-muted-foreground text-sm mb-4">
+                                Discover how to plan your best virtual, in-person, or hybrid event yet, be inspired by our customer stories, and read industry insights from our blog!
+                            </p>
+                            <Button variant="link" className="p-0 text-accent font-semibold">
+                                Read Our Blogs <ChevronRight className="ml-1 h-4 w-4" />
+                            </Button>
+                        </Card>
+                        <Card className="p-6 bg-card">
+                             <h3 className="font-bold text-lg mb-2">Want More Information?</h3>
+                            <p className="text-muted-foreground text-sm mb-4">
+                                Contact our sales team today to learn more about how vFairs can help you drive results with a custom event.
+                            </p>
+                            <Button variant="link" className="p-0 text-accent font-semibold">
+                                Contact Us <ChevronRight className="ml-1 h-4 w-4" />
+                            </Button>
+                        </Card>
                     </div>
                 </div>
             </div>
