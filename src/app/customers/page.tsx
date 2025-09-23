@@ -30,6 +30,41 @@ const customerLogos = [
   { id: 'logo-12', name: 'Company L', imageId: 'customer-logo-1' },
 ];
 
+const moreCustomerLogos = [
+  { id: 'more-logo-1', name: 'IE Business School', imageId: 'customer-logo-1' },
+  { id: 'more-logo-2', name: 'Unilever', imageId: 'customer-logo-2' },
+  { id: 'more-logo-3', name: 'Hilti', imageId: 'customer-logo-3' },
+  { id: 'more-logo-4', name: 'Six Flags', imageId: 'customer-logo-4' },
+  { id: 'more-logo-5', name: 'Teradata', imageId: 'customer-logo-5' },
+  { id: 'more-logo-6', name: 'Faith Technologies', imageId: 'customer-logo-6' },
+  { id: 'more-logo-7', name: 'WiCyS', imageId: 'customer-logo-1' },
+  { id: 'more-logo-8', name: 'In-TAC', imageId: 'customer-logo-2' },
+  { id: 'more-logo-9', name: 'American Public University', imageId: 'customer-logo-3' },
+  { id: 'more-logo-10', name: 'New York University', imageId: 'customer-logo-4' },
+  { id: 'more-logo-11', name: 'University of Southern Queensland', imageId: 'customer-logo-5' },
+  { id: 'more-logo-12', name: 'Rasmussen College', imageId: 'customer-logo-6' },
+  { id: 'more-logo-13', name: 'Miami Dade College', imageId: 'customer-logo-1' },
+  { id: 'more-logo-14', name: 'Amity University', imageId: 'customer-logo-2' },
+  { id: 'more-logo-15', name: 'Cambridge Education Group', imageId: 'customer-logo-3' },
+  { id: 'more-logo-16', name: 'Gobe', imageId: 'customer-logo-4' },
+  { id: 'more-logo-17', name: 'University of Washington', imageId: 'customer-logo-5' },
+  { id: 'more-logo-18', name: 'American College of Cardiology', imageId: 'customer-logo-6' },
+  { id: 'more-logo-19', name: 'Aero Crew Solutions', imageId: 'customer-logo-1' },
+  { id: 'more-logo-20', name: 'Nonprofit Risk Management Center', imageId: 'customer-logo-2' },
+  { id: 'more-logo-21', name: 'ReSound GN', imageId: 'customer-logo-3' },
+  { id: 'more-logo-22', name: 'CRDN', imageId: 'customer-logo-4' },
+  { id: 'more-logo-23', name: 'Technology Networks', imageId: 'customer-logo-5' },
+  { id: 'more-logo-24', name: 'CPA.com', imageId: 'customer-logo-6' },
+  { id: 'more-logo-25', name: 'Onlinepethealth', imageId: 'customer-logo-1' },
+  { id: 'more-logo-26', name: 'D\'Design', imageId: 'customer-logo-2' },
+  { id: 'more-logo-27', name: 'GateHouse Media', imageId: 'customer-logo-3' },
+  { id: 'more-logo-28', name: 'Wolters Kluwer', imageId: 'customer-logo-4' },
+  { id: 'more-logo-29', name: 'T-Mobile', imageId: 'customer-logo-5' },
+  { id: 'more-logo-30', name: 'IEEE', imageId: 'customer-logo-6' },
+  { id: 'more-logo-31', name: 'Ford', imageId: 'customer-logo-1' },
+  { id: 'more-logo-32', name: 'Pearson', imageId: 'customer-logo-2' },
+];
+
 const testimonials = [
   {
     quote: "ExpoVerse transformed our virtual events. The engagement was incredible!",
@@ -498,6 +533,32 @@ export default function CustomersPage() {
                      </div>
                   </Card>
                 );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Another Customer Success Logos Section */}
+        <section className="py-24 bg-background/80">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-12">
+              Our Customers <span className="text-primary">Success</span>
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-8 items-center">
+              {moreCustomerLogos.map(logo => {
+                const image = findImage(logo.imageId);
+                return image ? (
+                  <div key={logo.id} className="flex justify-center items-center h-16">
+                    <Image
+                      src={image.imageUrl}
+                      alt={logo.name}
+                      width={120}
+                      height={40}
+                      className="mx-auto object-contain"
+                      data-ai-hint={image.imageHint}
+                    />
+                  </div>
+                ) : <div className="h-16 flex justify-center items-center font-semibold text-muted-foreground">{logo.name}</div>;
               })}
             </div>
           </div>
