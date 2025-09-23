@@ -47,6 +47,28 @@ import {
   Accessibility,
   Lock,
   FileCode,
+  Mic,
+  ShoppingBag,
+  BriefcaseBusiness,
+  Star,
+  Award,
+  CircleDollarSign,
+  Gift,
+  Flame,
+  PartyPopper,
+  GraduationCap,
+  HeartHandshake,
+  School,
+  Server,
+  HeartPulse,
+  Syringe,
+  Landmark,
+  PiggyBank,
+  Home,
+  Laptop2,
+  RefreshCcw,
+  Youtube,
+  Tractor,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -61,7 +83,7 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
-  { href: '#solutions', label: 'Solutions', icon: Briefcase },
+  // { href: '#solutions', label: 'Solutions', icon: Briefcase },
   { href: '#customers', label: 'Customers', icon: Users },
   { href: '#why-vfairs', label: 'Why vFairs', icon: Sparkles },
   { href: '#resources', label: 'Resources', icon: Library },
@@ -135,6 +157,51 @@ const platformSections = {
   ],
 };
 
+const solutionsSections = {
+  'In-Person Events': [
+    { icon: Mic, title: 'Conference' },
+    { icon: ShoppingBag, title: 'Trade Show' },
+    { icon: BriefcaseBusiness, title: 'Job Fair' },
+    { icon: Award, title: 'Career Fair' },
+    { icon: Gift, title: 'Benefits Fair' },
+    { icon: Building, title: 'Corporate Events' },
+    { icon: Users, title: 'Internal events' },
+    { icon: Flame, title: 'Sales Kickoffs' },
+    { icon: CircleDollarSign, title: 'Fundraisers' },
+    { icon: PartyPopper, title: 'Festivals' },
+  ],
+  'Virtual/Hybrid Events': [
+    { icon: Presentation, title: 'Virtual Conference' },
+    { icon: ScreenShare, title: 'Virtual Trade Show' },
+    { icon: Laptop, title: 'Virtual Job Fair' },
+    { icon: GraduationCap, title: 'Virtual Career Fair' },
+    { icon: Handshake, title: 'Virtual Benefits Fair' },
+    { icon: Store, title: 'Virtual Exhibition Fair' },
+    { icon: Users2, title: 'Diversity Hiring Fair' },
+    { icon: UserCheck, title: 'Virtual Onboarding Fair' },
+    { icon: School, title: 'Virtual Education Fair' },
+    { icon: Briefcase, title: 'Virtual University Job Fair' },
+  ],
+  Industry: [
+    { icon: HeartHandshake, title: 'Non-Profit Associations' },
+    { icon: Briefcase, title: 'Event Agencies & PCOs' },
+    { icon: GraduationCap, title: 'Education' },
+    { icon: Server, title: 'Information Technologies' },
+    { icon: HeartPulse, title: 'Healthcare' },
+    { icon: Syringe, title: 'Pharma' },
+    { icon: Landmark, title: 'Financial Services' },
+    { icon: Store, title: 'Retail' },
+  ],
+  'Event Format': [
+    { icon: Laptop2, title: 'In Person Event Platform' },
+    { icon: Tv, title: 'Virtual Events' },
+    { icon: RefreshCcw, title: 'Hybrid Events' },
+    { icon: Youtube, title: 'Webinars & Sessions' },
+    { icon: Tractor, title: 'Field Marketing' },
+  ],
+};
+
+
 const PlatformDropdown = () => (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
@@ -187,6 +254,47 @@ const PlatformDropdown = () => (
   </DropdownMenu>
 );
 
+const SolutionsDropdown = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <a href="#solutions" className="flex items-center transition-colors hover:text-primary">
+        Solutions <ChevronDown className="ml-1 h-4 w-4" />
+      </a>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent className="w-screen max-w-6xl p-6 bg-background/90 backdrop-blur-sm" align="start" sideOffset={15}>
+      <div className="grid grid-cols-4 gap-x-8">
+        {Object.entries(solutionsSections).map(([sectionTitle, items]) => (
+          <div key={sectionTitle}>
+            <h3 className="font-bold text-sm uppercase text-muted-foreground mb-4">
+              {sectionTitle}
+            </h3>
+            <ul className="space-y-2">
+              {items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.title}>
+                    <a href="#" className="flex items-start p-2 -mx-2 rounded-md hover:bg-accent group">
+                      <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
+                      <div>
+                        <p className="font-semibold text-foreground group-hover:text-primary-foreground">{item.title}</p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <DropdownMenuSeparator className="my-6" />
+      <div className="text-center">
+        <a href="#" className="font-semibold text-primary hover:underline">
+          See All Solutions <ChevronRight className="inline-block h-4 w-4" />
+        </a>
+      </div>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -203,6 +311,7 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium">
           <PlatformDropdown />
+          <SolutionsDropdown />
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -253,11 +362,19 @@ export function Header() {
                       <LayoutGrid className="h-5 w-5 text-primary" />
                       <span>Platform</span>
                     </a>
+                    <a
+                      href="#solutions"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
+                    >
+                      <Briefcase className="h-5 w-5 text-primary" />
+                      <span>Solutions</span>
+                    </a>
                   {navLinks.map((link) => (
                      <a
                       key={link.label}
                       href={link.href}
-                      onClick={() => setIsMenuOpe(false)}
+                      onClick={() => setIsMenuOpen(false)}
                       className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
                     >
                       <link.icon className="h-5 w-5 text-primary" />
