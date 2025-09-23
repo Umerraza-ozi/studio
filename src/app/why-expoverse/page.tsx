@@ -1,3 +1,4 @@
+
 import { Header } from '@/app/page-components/header';
 import { Footer } from '@/app/page-components/footer';
 import Image from 'next/image';
@@ -13,7 +14,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/app/customers/page';
+import { testimonials, productTours, moreCustomerLogos, footerLinks, ExportedFooterLinks } from '@/app/customers/page';
 
 
 const investmentLogos = [
@@ -44,13 +45,13 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Core Products</h3>
             <ul className="space-y-2">
-              {footerLinks['Core Products'].map(link => (
+              {ExportedFooterLinks['Core Products'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h3 className="font-bold text-lg mt-8 mb-4">Features</h3>
             <ul className="space-y-2">
-              {footerLinks['Features'].map(link => (
+              {ExportedFooterLinks['Features'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -60,13 +61,13 @@ const FatFooter = () => {
             <h3 className="font-bold text-lg mb-4">Solutions</h3>
             <h4 className="font-semibold mb-2">In-Person Solutions</h4>
             <ul className="space-y-2">
-              {footerLinks['In-Person Solutions'].map(link => (
+              {ExportedFooterLinks['In-Person Solutions'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h4 className="font-semibold mt-6 mb-2">Virtual Solutions</h4>
             <ul className="space-y-2">
-              {footerLinks['Virtual Solutions'].map(link => (
+              {ExportedFooterLinks['Virtual Solutions'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -75,13 +76,13 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Industries</h3>
             <ul className="space-y-2">
-              {footerLinks['Industries'].map(link => (
+              {ExportedFooterLinks['Industries'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h3 className="font-bold text-lg mt-8 mb-4">Resources</h3>
             <ul className="space-y-2">
-              {footerLinks['Resources'].map(link => (
+              {ExportedFooterLinks['Resources'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -90,7 +91,7 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Company</h3>
             <ul className="space-y-2">
-              {footerLinks['Company'].map(link => (
+              {ExportedFooterLinks['Company'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -139,7 +140,7 @@ export default function WhyExpoVersePage() {
             <div>
                 {heroImage && (
                     <Image
-                        src={heroImage.imageUrl}
+                        src="https://storage.googleapis.com/devo-st-showcase-prod/1722241697298_0_original.png"
                         alt={heroImage.description}
                         width={600}
                         height={450}
@@ -490,3 +491,5 @@ export default function WhyExpoVersePage() {
     </div>
   );
 }
+
+    
