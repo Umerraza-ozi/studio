@@ -61,8 +61,8 @@ export default function CustomersPage() {
         <section className="py-20 bg-background">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground">
-                Learn Why Customers <span className="text-primary">Love ExpoVerse</span>
+              <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
+                Learn Why Customers Love ExpoVerse
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
                 We are the highest-rated virtual and hybrid event platform. Find out how we empower organizations to run unforgettable events.
