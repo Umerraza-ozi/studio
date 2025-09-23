@@ -149,6 +149,24 @@
       "description": "Company F Logo",
       "imageUrl": "https://images.unsplash.com/photo-1562783912-21ad31ee2a83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NTg1ODMxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "company logo"
+    },
+    {
+      "id": "product-tour-1",
+      "description": "Virtual event platform on a laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1618347346593-e45143372551?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2aXJ0dWFsJTIwZXZlbnR8ZW58MHx8fHwxNzU4NjE3NTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "virtual event"
+    },
+    {
+      "id": "product-tour-2",
+      "description": "Platform backend dashboard on a tablet",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjB1aXxlbnwwfHx8fDE3NTg2MTc1NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard ui"
+    },
+    {
+      "id": "product-tour-3",
+      "description": "Registration and ticketing form on a tablet",
+      "imageUrl": "https://images.unsplash.com/photo-1585832742698-17b5a142416c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvbmxpbmUlMjByZWdpc3RyYXRpb258ZW58MHx8fHwxNzU4NjE3NjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online registration"
     }
   ]
 }

@@ -82,6 +82,21 @@ const g2Awards = [
     { title: 'Easiest Setup', category: 'Small Business', color: 'blue' },
 ];
 
+const productTours = [
+  {
+    title: 'Virtual Event Platform',
+    imageId: 'product-tour-1',
+  },
+  {
+    title: 'Platform Backend',
+    imageId: 'product-tour-2',
+  },
+  {
+    title: 'Registration & Ticketing',
+    imageId: 'product-tour-3',
+  }
+];
+
 const G2AwardCard = ({ title, category, color }: { title: string, category: string, color: string }) => {
     const colorClasses: { [key: string]: string } = {
         teal: 'border-t-teal-500',
@@ -445,6 +460,45 @@ export default function CustomersPage() {
                  <StarRating rating={5} />
                  <p className="text-center mt-6 text-sm font-semibold text-muted-foreground">Events Planner</p>
               </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Live Product Demo Section */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-primary font-semibold">ExpoVerse Product Tour</p>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">Experience Live Product Demo</h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+              A Seamless Demo of All ExpoVerse products - Transforming Event Industry Through Intuitive Solutions
+            </p>
+            <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
+              {productTours.map((tour, index) => {
+                const image = findImage(tour.imageId);
+                return (
+                  <Card key={index} className="bg-card overflow-hidden group">
+                     {image && (
+                      <div className="overflow-hidden">
+                        <Image
+                          src={image.imageUrl}
+                          alt={tour.title}
+                          width={600}
+                          height={400}
+                          className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          data-ai-hint={image.imageHint}
+                        />
+                      </div>
+                     )}
+                     <div className="p-6">
+                        <p className="text-sm text-muted-foreground">Product Tour</p>
+                        <h3 className="text-xl font-bold mt-2">{tour.title}</h3>
+                        <Button variant="link" className="text-accent hover:text-accent/90 mt-4 px-0">
+                          Start Product Tour <ChevronRight className="ml-2 h-4 w-4" />
+                        </Button>
+                     </div>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </section>
