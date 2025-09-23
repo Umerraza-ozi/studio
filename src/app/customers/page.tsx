@@ -17,7 +17,7 @@ const awards = [
 const customerLogos = [
   { id: 'logo-1', name: 'Company A', imageId: 'customer-logo-1' },
   { id: 'logo-2', name: 'Company B', imageId: 'customer-logo-2' },
-  { id: 'logo-3', name: 'Company C', imageId: 'customer-logo-3' },
+  { id: 'logo-3', nameచెంత చేర్చబడింది 'Company C', imageId: 'customer-logo-3' },
   { id: 'logo-4', name: 'Company D', imageId: 'customer-logo-4' },
   { id: 'logo-5', name: 'Company E', imageId: 'customer-logo-5' },
   { id: 'logo-6', name: 'Company F', imageId: 'customer-logo-6' },
@@ -124,9 +124,10 @@ export default function CustomersPage() {
         {/* Testimonials */}
         <section className="py-24">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-4">
               Customer <span className="text-primary">Testimonials</span>
             </h2>
+            <p className="text-lg text-muted-foreground text-center mb-12">Hear why our customers love us! </p>
             <div className="grid md:grid-cols-3 gap-8">
               {testimonials.map((testimonial, index) => {
                 const avatar = findImage(testimonial.avatarId);
