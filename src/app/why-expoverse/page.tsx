@@ -137,10 +137,10 @@ export default function WhyExpoVersePage() {
         <section className="py-20 bg-background/50">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold font-headline text-white">
+              <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
                 Why ExpoVerse?
               </h1>
-              <p className="mt-4 text-lg text-white/80">
+              <p className="mt-4 text-lg text-muted-foreground">
                 We empower organizations of all sizes to host engaging virtual, hybrid and in-person events to achieve their goals. All from a single platform.
               </p>
               <div className="flex items-center gap-6 mt-8">
