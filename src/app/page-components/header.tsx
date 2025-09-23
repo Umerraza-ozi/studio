@@ -93,6 +93,12 @@ import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { findImage } from '@/lib/data';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
@@ -582,61 +588,99 @@ export function Header() {
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-full max-w-xs bg-background p-6">
-              <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between mb-8">
-                   <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
-                    <span className="text-2xl font-bold font-headline text-primary">ExpoVerse</span>
-                  </Link>
-                  <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)}>
-                    <X className="h-6 w-6" />
-                    <span className="sr-only">Close menu</span>
-                  </Button>
-                </div>
-
-                <nav className="flex flex-col space-y-4">
-                   <a
-                      href="#platform"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
-                    >
-                      <LayoutGrid className="h-5 w-5 text-primary" />
-                      <span>Platform</span>
-                    </a>
-                    <a
-                      href="#solutions"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
-                    >
-                      <Briefcase className="h-5 w-5 text-primary" />
-                      <span>Solutions</span>
-                    </a>
-                     <a
-                      href="#resources"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
-                    >
-                      <Library className="h-5 w-5 text-primary" />
-                      <span>Resources</span>
-                    </a>
-                  {navLinks.map((link) => (
-                     <Link
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
-                    >
-                      <link.icon className="h-5 w-5 text-primary" />
-                      <span>{link.label}</span>
+            <SheetContent side="left" className="w-full max-w-xs bg-background p-0">
+              <ScrollArea className="h-full">
+                <div className="flex flex-col h-full p-6">
+                  <div className="flex items-center justify-between mb-8">
+                     <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
+                      <span className="text-2xl font-bold font-headline text-primary">ExpoVerse</span>
                     </Link>
-                  ))}
-                </nav>
-                <div className="mt-auto space-y-4">
-                   <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
-                   <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Request a Demo</Button>
-                   <LanguageDropdown />
+                    <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)}>
+                      <X className="h-6 w-6" />
+                      <span className="sr-only">Close menu</span>
+                    </Button>
+                  </div>
+
+                  <nav className="flex flex-col space-y-2">
+                    <Accordion type="multiple" className="w-full">
+                      <AccordionItem value="platform">
+                        <AccordionTrigger className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg font-medium hover:no-underline">
+                          <LayoutGrid className="h-5 w-5 text-primary" />
+                          <span>Platform</span>
+                        </AccordionTrigger>
+                        <AccordionContent className="pl-8 text-sm">
+                          {Object.entries(platformSections).map(([sectionTitle, items]) => (
+                            <div key={sectionTitle} className="mt-2">
+                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
+                              {items.map((item, index) => {
+                                if (item.isSeparator) return <DropdownMenuSeparator key={`sep-mob-${index}`} className="my-2" />;
+                                return (
+                                  <a href="#" key={item.title} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                    <item.icon className="h-4 w-4 text-primary" />
+                                    <span>{item.title}</span>
+                                  </a>
+                                );
+                              })}
+                            </div>
+                          ))}
+                        </AccordionContent>
+                      </AccordionItem>
+
+                      <AccordionItem value="solutions">
+                        <AccordionTrigger className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg font-medium hover:no-underline">
+                           <Briefcase className="h-5 w-5 text-primary" />
+                           <span>Solutions</span>
+                        </AccordionTrigger>
+                        <AccordionContent className="pl-8 text-sm">
+                          {Object.entries(solutionsSections).map(([sectionTitle, items]) => (
+                            <div key={sectionTitle} className="mt-2">
+                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
+                              {items.map((item, index) => (
+                                <a href="#" key={item.title} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                  <item.icon className="h-4 w-4 text-primary" />
+                                  <span>{item.title}</span>
+                                </a>
+                              ))}
+                            </div>
+                          ))}
+                        </AccordionContent>
+                      </AccordionItem>
+                      
+                      <AccordionItem value="resources">
+                        <AccordionTrigger className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg font-medium hover:no-underline">
+                          <Library className="h-5 w-5 text-primary" />
+                          <span>Resources</span>
+                        </AccordionTrigger>
+                        <AccordionContent className="pl-8 text-sm">
+                           {Object.values(resourcesSections).flat().map((item, index) => (
+                              <a href="#" key={index} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                <item.icon className="h-4 w-4 text-primary" />
+                                <span>{item.title}</span>
+                              </a>
+                            ))}
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                    
+                    {navLinks.map((link) => (
+                       <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
+                      >
+                        <link.icon className="h-5 w-5 text-primary" />
+                        <span>{link.label}</span>
+                      </Link>
+                    ))}
+                  </nav>
+                  <div className="mt-auto space-y-4 pt-6">
+                     <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
+                     <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Request a Demo</Button>
+                     <LanguageDropdown />
+                  </div>
                 </div>
-              </div>
+              </ScrollArea>
             </SheetContent>
           </Sheet>
         </div>
