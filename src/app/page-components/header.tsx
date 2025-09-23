@@ -90,7 +90,7 @@ const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
   // { href: '#solutions', label: 'Solutions', icon: Briefcase },
   { href: '/customers', label: 'Customers', icon: Users },
-  { href: '#why-expoverse', label: 'Why ExpoVerse', icon: Sparkles },
+  { href: '/why-expoverse', label: 'Why ExpoVerse', icon: Sparkles },
   { href: '#resources', label: 'Resources', icon: Library },
   { href: '#booths', label: 'Booths', icon: Building },
   { href: '#deals', label: 'Deals', icon: Tag },

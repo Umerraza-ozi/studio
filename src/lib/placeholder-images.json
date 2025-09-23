@@ -221,6 +221,48 @@
       "description": "G2 Best Support Award",
       "imageUrl": "https://images.unsplash.com/photo-1635333497881-32bfe6f3033d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhd2FyZCUyMGJhZGdlfGVufDB8fHx8MTc1ODYxNTQ1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "award badge"
+    },
+    {
+      "id": "why-expoverse-hero",
+      "description": "Collage of event platform screenshots",
+      "imageUrl": "https://images.unsplash.com/photo-1611095790444-1dfa3c3e3e3a?w=800&q=80",
+      "imageHint": "event platform collage"
+    },
+    {
+      "id": "planning-1",
+      "description": "Person planning on a whiteboard",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80",
+      "imageHint": "planning whiteboard"
+    },
+    {
+      "id": "planning-2",
+      "description": "Virtual event on a laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1585224329624-864c764c5148?w=500&q=80",
+      "imageHint": "virtual event"
+    },
+    {
+      "id": "planning-3",
+      "description": "In-person conference",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80",
+      "imageHint": "conference"
+    },
+    {
+      "id": "customer-support",
+      "description": "Customer support representative with headset",
+      "imageUrl": "https://images.unsplash.com/photo-1553895501-4993a4a73d80?w=500&q=80",
+      "imageHint": "customer support"
+    },
+    {
+      "id": "security",
+      "description": "Abstract security graphic",
+      "imageUrl": "https://images.unsplash.com/photo-1585226981313-02403b22b225?w=500&q=80",
+      "imageHint": "security abstract"
+    },
+    {
+      "id": "customers-worldwide",
+      "description": "Globe with connection lines",
+      "imageUrl": "https://images.unsplash.com/photo-1590956433363-d345511855b4?w=500&q=80",
+      "imageHint": "global network"
     }
   ]
 }

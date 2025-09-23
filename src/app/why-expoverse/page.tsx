@@ -1,0 +1,492 @@
+import { Header } from '@/app/page-components/header';
+import { Footer } from '@/app/page-components/footer';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import { findImage } from '@/lib/data';
+import { Card } from '@/components/ui/card';
+import { Quote, ChevronRight, ArrowLeft, ArrowRight, Star, CheckCircle, Shield, Users, Zap, Target } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/app/customers/page';
+
+
+const investmentLogos = [
+  { id: 'award-1', name: 'G2 Leader', imageId: 'customer-award-1' },
+  { id: 'award-2', name: 'Users Love Us', imageId: 'customer-award-2' },
+  { id: 'award-3', name: 'Momentum Leader', imageId: 'customer-award-3' },
+  { id: 'award-4', name: 'High Performer', imageId: 'customer-award-4' },
+  { id: 'final-award-5', name: 'Gartner', imageId: 'final-award-5' },
+  { id: 'final-award-3', name: 'Capterra', imageId: 'final-award-3' },
+];
+
+const standOutFeatures = [
+    { icon: CheckCircle, title: 'All-in-one' },
+    { icon: Zap, title: 'Self-service' },
+    { icon: Shield, title: 'Enterprise-ready' },
+    { icon: Users, title: 'Exceptional Support' },
+    { icon: Star, title: 'Ease of use' },
+    { icon: Target, title: 'Highly customizable' },
+];
+
+
+const FatFooter = () => {
+  return (
+    <section className="bg-background py-16">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Column 1 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Core Products</h3>
+            <ul className="space-y-2">
+              {footerLinks['Core Products'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-lg mt-8 mb-4">Features</h3>
+            <ul className="space-y-2">
+              {footerLinks['Features'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 2 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Solutions</h3>
+            <h4 className="font-semibold mb-2">In-Person Solutions</h4>
+            <ul className="space-y-2">
+              {footerLinks['In-Person Solutions'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h4 className="font-semibold mt-6 mb-2">Virtual Solutions</h4>
+            <ul className="space-y-2">
+              {footerLinks['Virtual Solutions'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 3 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Industries</h3>
+            <ul className="space-y-2">
+              {footerLinks['Industries'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-lg mt-8 mb-4">Resources</h3>
+            <ul className="space-y-2">
+              {footerLinks['Resources'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 4 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Company</h3>
+            <ul className="space-y-2">
+              {footerLinks['Company'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+export default function WhyExpoVersePage() {
+    const heroImage = findImage('why-expoverse-hero');
+    const planningImage1 = findImage('planning-1');
+    const planningImage2 = findImage('planning-2');
+    const planningImage3 = findImage('planning-3');
+    const whyHostVideoThumb = findImage('promo-4');
+    const customerSupport = findImage('customer-support');
+    const security = findImage('security');
+    const epicExperiences = findImage('live-3');
+    const customersWorldwide = findImage('customers-worldwide');
+
+  return (
+    <div className="flex flex-col min-h-dvh bg-background overflow-x-hidden">
+      <Header />
+      <main className="flex-grow">
+        {/* Hero Section */}
+        <section className="py-20 bg-background/50">
+          <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
+                Why ExpoVerse?
+              </h1>
+              <p className="mt-4 text-lg text-muted-foreground">
+                We empower organizations of all sizes to host engaging virtual, hybrid and in-person events to achieve their goals. All from a single platform.
+              </p>
+              <div className="flex items-center gap-6 mt-8">
+                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  Request a Demo
+                </Button>
+                <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold">
+                    Contact Sales <ChevronRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+            <div>
+                {heroImage && (
+                    <Image
+                        src={heroImage.imageUrl}
+                        alt={heroImage.description}
+                        width={600}
+                        height={450}
+                        className="rounded-lg shadow-lg"
+                        data-ai-hint={heroImage.imageHint}
+                    />
+                )}
+            </div>
+          </div>
+        </section>
+
+        {/* Investment Logos Section */}
+        <section className="py-12 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <h3 className="text-muted-foreground font-semibold mb-8">INVESTMENT YOU CAN COUNT ON</h3>
+            <div className="flex flex-wrap justify-center items-center gap-8">
+              {investmentLogos.map(award => {
+                const image = findImage(award.imageId);
+                return image ? (
+                  <div key={award.id} className="flex justify-center items-center h-16">
+                    <Image
+                      src={image.imageUrl}
+                      alt={award.name}
+                      width={100}
+                      height={40}
+                      className="object-contain"
+                      data-ai-hint={image.imageHint}
+                    />
+                  </div>
+                ) : null;
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Planning Section */}
+        <section className="py-24 bg-background/50">
+            <div className="container mx-auto px-4">
+                <div className="text-center max-w-3xl mx-auto mb-12">
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline">
+                        ExpoVerse Helps Planning Virtual, Hybrid and In-Person Events Become
+                    </h2>
+                    <p className="mt-3 text-lg text-muted-foreground">
+                        Showcase your brand and generate qualified leads. Host an event for your global audience and deliver an exceptional experience.
+                    </p>
+                </div>
+                <div className="grid md:grid-cols-2 gap-8 items-start">
+                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                        <AccordionItem value="item-1" className="bg-card p-4 rounded-lg">
+                            <AccordionTrigger className="font-bold text-lg">Simple and easy-to-use platform</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Yes. It adheres to the WAI-ARIA design pattern.
+                            </AccordionContent>
+                        </AccordionItem>
+                         <AccordionItem value="item-2" className="bg-card p-4 rounded-lg mt-4">
+                            <AccordionTrigger className="font-bold text-lg">Unmatched customer support</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Yes. It comes with default styles that matches the other components' aesthetics.
+                            </AccordionContent>
+                        </AccordionItem>
+                         <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
+                            <AccordionTrigger className="font-bold text-lg">Complete event management & analytics</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Yes. It's animated by default, but you can disable it if you prefer.
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                    <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[500px]">
+                        {planningImage1 && <div className="col-span-1 row-span-2 relative"><Image src={planningImage1.imageUrl} alt={planningImage1.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage1.imageHint}/></div>}
+                        {planningImage2 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage2.imageUrl} alt={planningImage2.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage2.imageHint}/></div>}
+                        {planningImage3 && <div className="col-span-1 row-span-1 relative"><Image src={planningImage3.imageUrl} alt={planningImage3.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={planningImage3.imageHint}/></div>}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Why vFairs Stands Out Section */}
+        <section className="py-24 bg-background">
+            <div className="container mx-auto px-4 text-center">
+                <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Why ExpoVerse Stands Out For Its Customers</h2>
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
+                See what makes us the leading virtual, in-person and hybrid events platform.
+                </p>
+                {whyHostVideoThumb && (
+                    <div className="relative max-w-4xl mx-auto">
+                        <Image 
+                            src={whyHostVideoThumb.imageUrl}
+                            alt="Why host events with ExpoVerse"
+                            width={1000}
+                            height={562}
+                            className="rounded-lg shadow-lg"
+                            data-ai-hint={whyHostVideoThumb.imageHint}
+                        />
+                         <div className="absolute inset-0 bg-black/40 flex items-center justify-center rounded-lg">
+                            <Button variant="ghost" size="icon" className="w-20 h-20 bg-white/30 hover:bg-white/50 backdrop-blur-sm rounded-full">
+                                <ChevronRight className="w-12 h-12 text-white" />
+                            </Button>
+                        </div>
+                    </div>
+                )}
+                <div className="mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                    {standOutFeatures.map(feature => (
+                        <div key={feature.title} className="flex flex-col items-center gap-2">
+                            <feature.icon className="w-10 h-10 text-primary"/>
+                            <p className="font-semibold">{feature.title}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        {/* Out Of This World Customer Support */}
+        <section className="py-24 bg-background/50">
+            <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Out Of This World Customer Support</h2>
+                    <p className="text-lg text-muted-foreground mb-6">Our dedicated event success team is with you every step of the way to ensure your event runs smoothly.</p>
+                    <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold px-0">
+                        Learn More <ChevronRight className="ml-2 h-5 w-5" />
+                    </Button>
+                </div>
+                <div className="relative flex justify-center items-center">
+                    {customerSupport && (
+                        <Image
+                            src={customerSupport.imageUrl}
+                            alt={customerSupport.description}
+                            width={400}
+                            height={400}
+                            className="rounded-full shadow-lg"
+                            data-ai-hint={customerSupport.imageHint}
+                        />
+                    )}
+                </div>
+            </div>
+        </section>
+        
+        {/* Where Security Meets Section */}
+        <section className="py-24 bg-background">
+            <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+                 <div className="relative flex justify-center items-center">
+                    {security && (
+                        <Image
+                            src={security.imageUrl}
+                            alt={security.description}
+                            width={500}
+                            height={400}
+                            className="rounded-lg shadow-lg"
+                            data-ai-hint={security.imageHint}
+                        />
+                    )}
+                </div>
+                <div>
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Where Security Meets Seamless Event Experiences</h2>
+                    <p className="text-lg text-muted-foreground mb-6">Data privacy, accessibility, and security are at the core of our business. We ensure that your data is safe and your events are accessible to everyone.</p>
+                    <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold px-0">
+                        Learn More <ChevronRight className="ml-2 h-5 w-5" />
+                    </Button>
+                </div>
+            </div>
+        </section>
+
+        {/* Epic Event Experiences */}
+        <section className="py-24 bg-background/50">
+            <div className="container mx-auto px-4">
+                <div className="text-center max-w-3xl mx-auto mb-12">
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline">
+                        Epic Event Experiences for Audiences of All Sizes
+                    </h2>
+                    <p className="mt-3 text-lg text-muted-foreground">
+                        Host Conferences, Job Fairs, Product Launches, Sales & More
+                    </p>
+                </div>
+                 <div className="grid md:grid-cols-2 gap-8 items-start">
+                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                        <AccordionItem value="item-1" className="bg-card p-4 rounded-lg">
+                            <AccordionTrigger className="font-bold text-lg">Scalable High-performance Platform</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Our platform can handle events of any size, from small meetings to large-scale conferences with thousands of attendees.
+                            </AccordionContent>
+                        </AccordionItem>
+                         <AccordionItem value="item-2" className="bg-card p-4 rounded-lg mt-4">
+                            <AccordionTrigger className="font-bold text-lg">Global Reach With Multilingual Support</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Reach a global audience with our platform's support for multiple languages and regional settings.
+                            </AccordionContent>
+                        </AccordionItem>
+                         <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
+                            <AccordionTrigger className="font-bold text-lg">Mobile App For In-Person & Hybrid Events</AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                            Engage your attendees on the go with our fully-featured mobile event app.
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                     <div className="relative min-h-[400px]">
+                        {epicExperiences && <Image src={epicExperiences.imageUrl} alt={epicExperiences.description} layout="fill" objectFit="cover" className="rounded-lg" data-ai-hint={epicExperiences.imageHint}/>}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Customers Worldwide */}
+        <section className="py-24 bg-background">
+            <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+                 <div className="relative flex justify-center items-center">
+                    {customersWorldwide && (
+                        <Image
+                            src={customersWorldwide.imageUrl}
+                            alt={customersWorldwide.description}
+                            width={500}
+                            height={500}
+                            className="rounded-lg shadow-lg"
+                            data-ai-hint={customersWorldwide.imageHint}
+                        />
+                    )}
+                </div>
+                <div>
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Customers Worldwide Trust Us With Their Events</h2>
+                    <p className="text-lg text-muted-foreground mb-6">From Fortune 500 companies to startups, organizations of all sizes trust ExpoVerse to power their most important events.</p>
+                    <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold px-0">
+                        View Customer Stories <ChevronRight className="ml-2 h-5 w-5" />
+                    </Button>
+                </div>
+            </div>
+        </section>
+
+        {/* Want to Learn More? */}
+        <section className="py-24 bg-background/50">
+            <div className="container mx-auto px-4">
+                <div className="bg-card p-8 rounded-lg shadow-lg grid md:grid-cols-3 gap-8 items-center">
+                    <div className="md:col-span-2">
+                        <h2 className="text-2xl font-bold font-headline">Want To Learn More?</h2>
+                        <p className="text-muted-foreground mt-2">Get a personalized demo of the ExpoVerse platform and see how we can help you achieve your event goals.</p>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-4">
+                         <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                           Get a Demo
+                        </Button>
+                        <Button size="lg" variant="outline">
+                           Contact Sales
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        {/* Customer Success Stories */}
+        <section className="py-24">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-4">
+              Customer <span className="text-primary">Success Stories</span>
+            </h2>
+            <p className="text-lg text-muted-foreground text-center mb-12">Hear why our customers love us! </p>
+            <div className="grid md:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, index) => {
+                const avatar = findImage(testimonial.avatarId);
+                return (
+                  <Card key={index} className="p-8 bg-gradient-to-br from-primary/10 to-background glassmorphism">
+                     <Quote className="w-10 h-10 text-primary mb-4" />
+                    <p className="text-muted-foreground mb-6 flex-grow">"{testimonial.quote}"</p>
+                    <div className="flex items-center">
+                      {avatar && <Image src={avatar.imageUrl} alt={testimonial.name} width={40} height={40} className="rounded-full mr-4" data-ai-hint={avatar.imageHint} />}
+                      <div>
+                        <p className="font-bold">{testimonial.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                      </div>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+            <div className="text-center mt-12">
+              <Button size="lg" variant="outline" className="text-primary border-primary hover:bg-primary/10 hover:text-primary">
+                More Customer Stories
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Live Product Demo Section */}
+        <section className="py-24 bg-background/5">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-primary font-semibold">ExpoVerse Product Tour</p>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">Experience Live Product Demo</h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+              A Seamless Demo of All ExpoVerse products - Transforming Event Industry Through Intuitive Solutions
+            </p>
+            <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
+              {productTours.map((tour, index) => {
+                const image = findImage(tour.imageId);
+                return (
+                  <Card key={index} className="bg-card overflow-hidden group">
+                     {image && (
+                      <div className="overflow-hidden">
+                        <Image
+                          src={image.imageUrl}
+                          alt={tour.title}
+                          width={600}
+                          height={400}
+                          className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          data-ai-hint={image.imageHint}
+                        />
+                      </div>
+                     )}
+                     <div className="p-6">
+                        <p className="text-sm text-muted-foreground">Product Tour</p>
+                        <h3 className="text-xl font-bold mt-2">{tour.title}</h3>
+                        <Button variant="link" className="text-accent hover:text-accent/90 mt-4 px-0">
+                          Start Product Tour <ChevronRight className="ml-2 h-4 w-4" />
+                        </Button>
+                     </div>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Another Customer Success Logos Section */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-12">
+              How Customers Trust ExpoVerse For All Their Event Needs
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-8 items-center">
+              {moreCustomerLogos.map(logo => {
+                const image = findImage(logo.imageId);
+                return image ? (
+                  <div key={logo.id} className="flex justify-center items-center h-16">
+                    <Image
+                      src={image.imageUrl}
+                      alt={logo.name}
+                      width={120}
+                      height={40}
+                      className="mx-auto object-contain"
+                      data-ai-hint={image.imageHint}
+                    />
+                  </div>
+                ) : <div key={logo.id} className="h-16 flex justify-center items-center font-semibold text-muted-foreground">{logo.name}</div>;
+              })}
+            </div>
+          </div>
+        </section>
+
+        <FatFooter />
+      </main>
+      <Footer />
+    </div>
+  );
+}
