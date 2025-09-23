@@ -323,8 +323,8 @@ const PlatformDropdown = () => (
                     <a href="#" className="flex items-start p-2 -mx-2 rounded-md hover:bg-accent group">
                       <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
                       <div>
-                        <p className="font-semibold text-foreground group-hover:text-primary-foreground">{item.title}</p>
-                        {item.description && <p className="text-xs text-muted-foreground">{item.description}</p>}
+                        <p className="font-semibold text-foreground group-hover:text-accent-foreground">{item.title}</p>
+                        {item.description && <p className="text-xs text-muted-foreground group-hover:text-accent-foreground/80">{item.description}</p>}
                       </div>
                     </a>
                   </li>
@@ -366,7 +366,7 @@ const SolutionsDropdown = () => (
                     <a href="#" className="flex items-start p-2 -mx-2 rounded-md hover:bg-accent group">
                       <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
                       <div>
-                        <p className="font-semibold text-foreground group-hover:text-primary-foreground">{item.title}</p>
+                        <p className="font-semibold text-foreground group-hover:text-accent-foreground">{item.title}</p>
                       </div>
                     </a>
                   </li>
