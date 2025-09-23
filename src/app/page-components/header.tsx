@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -14,13 +13,54 @@ import {
   Sparkles,
   Library,
   DollarSign,
+  ChevronDown,
+  ChevronRight,
+  MonitorSmartphone,
+  Ticket,
+  ClipboardCheck,
+  Zap,
+  Printer,
+  ScanLine,
+  CalendarDays,
+  Megaphone,
+  Book,
+  Users2,
+  Handshake,
+  Map,
+  Smile,
+  DraftingCompass,
+  FileText,
+  BarChart2,
+  BrainCircuit,
+  UserCheck,
+  Network,
+  Gamepad2,
+  Store,
+  View,
+  Bot,
+  Laptop,
+  Presentation,
+  ScreenShare,
+  Tv,
+  Puzzle,
+  Headset,
+  Accessibility,
+  Lock,
+  FileCode,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '#platform', label: 'Platform', icon: LayoutGrid },
+  // { href: '#platform', label: 'Platform', icon: LayoutGrid },
   { href: '#solutions', label: 'Solutions', icon: Briefcase },
   { href: '#customers', label: 'Customers', icon: Users },
   { href: '#why-vfairs', label: 'Why vFairs', icon: Sparkles },
@@ -30,6 +70,123 @@ const navLinks = [
   { href: '#pricing', label: 'Pricing', icon: DollarSign },
   { href: '#live', label: 'Live', icon: Clapperboard },
 ];
+
+const platformSections = {
+  'Core Products': [
+    {
+      icon: MonitorSmartphone,
+      title: 'Event Registration Software',
+      description: 'Setup a custom event website and registration.',
+    },
+    {
+      icon: Ticket,
+      title: 'Event Ticketing Software',
+      description: 'Offer tickets tiers, capture payments, and coupons.',
+    },
+    {
+      icon: Zap,
+      title: 'Mobile Event App',
+      description: 'Upgrade event experience with a powerful app.',
+    },
+    { icon: Tv, title: 'Virtual Events', description: 'Run multi-track webinars, exhibit halls, networking.' },
+    {
+      icon: Printer,
+      title: 'Badge Printing & Check-in',
+      description: 'Simplify onsite attendee check-in and badging.',
+    },
+    {
+      icon: ScanLine,
+      title: 'Lead Capture App',
+      description: 'Capture leads at conferences & exhibitions with ease.',
+    },
+  ],
+  'Event Management': [
+    { icon: CalendarDays, title: 'Event Planning' },
+    { icon: Megaphone, title: 'Event Marketing Tools' },
+    { icon: Book, title: 'Abstract Management' },
+    { icon: Users2, title: 'Sponsor & Exhibitor Management' },
+    { icon: Handshake, title: 'Event Sponsorships' },
+    { icon: Map, title: 'Floor Plan Builder' },
+    { icon: Smile, title: 'Facial Recognition' },
+    { icon: DraftingCompass, title: 'Event Builder' },
+    { icon: FileText, title: 'Event Content Management' },
+    { icon: BarChart2, title: 'Event Reporting & Analytics' },
+    { icon: BrainCircuit, title: 'AI-driven Event Content' },
+  ],
+  'Engagement & Experience': [
+    { icon: UserCheck, title: 'Attendee Experience' },
+    { icon: Network, title: 'Event Networking Tools' },
+    { icon: Gamepad2, title: 'Event Gamification' },
+    { icon: Store, title: 'Virtual Exhibit Hall' },
+    { icon: View, title: 'Virtual Environment' },
+    { icon: Bot, title: 'Smart Matchmaking' },
+  ],
+  'Event Platform & Essentials': [
+    { icon: Laptop, title: 'In Person Event Platform' },
+    { icon: Presentation, title: 'Virtual events' },
+    { icon: ScreenShare, title: 'Hybrid events' },
+    { icon: Clapperboard, title: 'Webinar' },
+    { isSeparator: true },
+    { icon: Puzzle, title: 'Integrations' },
+    { icon: Headset, title: 'Customer Support' },
+    { icon: Accessibility, title: 'Accessibility' },
+    { icon: Lock, title: 'Security & Compliance' },
+    { icon: FileCode, title: 'API Documentation' },
+  ],
+};
+
+const PlatformDropdown = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <a href="#platform" className="flex items-center transition-colors hover:text-primary">
+        Platform <ChevronDown className="ml-1 h-4 w-4" />
+      </a>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent className="w-screen max-w-6xl p-6 bg-background/90 backdrop-blur-sm" align="start" sideOffset={15}>
+      <div className="grid grid-cols-4 gap-x-8">
+        {Object.entries(platformSections).map(([sectionTitle, items]) => (
+          <div key={sectionTitle}>
+            <h3 className="font-bold text-sm uppercase text-muted-foreground mb-4">
+              {sectionTitle === 'Event Platform & Essentials'
+                ? 'Event Platform'
+                : sectionTitle}
+            </h3>
+            <ul className="space-y-2">
+              {items.map((item, index) => {
+                if (item.isSeparator) {
+                  return (
+                    <div key={`sep-${index}`} className="pt-2">
+                      <h3 className="font-bold text-sm uppercase text-muted-foreground mb-4">Platform Essentials</h3>
+                    </div>
+                  );
+                }
+                const Icon = item.icon;
+                return (
+                  <li key={item.title}>
+                    <a href="#" className="flex items-start p-2 -mx-2 rounded-md hover:bg-accent group">
+                      <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
+                      <div>
+                        <p className="font-semibold text-foreground group-hover:text-primary-foreground">{item.title}</p>
+                        {item.description && <p className="text-xs text-muted-foreground">{item.description}</p>}
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <DropdownMenuSeparator className="my-6" />
+      <div className="text-center">
+        <a href="#" className="font-semibold text-primary hover:underline">
+          See All Platform Features <ChevronRight className="inline-block h-4 w-4" />
+        </a>
+      </div>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -45,6 +202,7 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium">
+          <PlatformDropdown />
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -87,11 +245,19 @@ export function Header() {
                 </div>
 
                 <nav className="flex flex-col space-y-4">
+                   <a
+                      href="#platform"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
+                    >
+                      <LayoutGrid className="h-5 w-5 text-primary" />
+                      <span>Platform</span>
+                    </a>
                   {navLinks.map((link) => (
                      <a
                       key={link.label}
                       href={link.href}
-                      onClick={() => setIsMenuOpen(false)}
+                      onClick={() => setIsMenuOpe(false)}
                       className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
                     >
                       <link.icon className="h-5 w-5 text-primary" />
