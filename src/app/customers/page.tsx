@@ -146,6 +146,11 @@ export default function CustomersPage() {
                 );
               })}
             </div>
+            <div className="text-center mt-12">
+              <Button size="lg" variant="outline" className="text-primary border-primary hover:bg-primary/10 hover:text-primary">
+                More Customer videos
+              </Button>
+            </div>
           </div>
         </section>
 
