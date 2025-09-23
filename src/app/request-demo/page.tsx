@@ -25,9 +25,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Check } from 'lucide-react';
+import { Check, Star, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { findImage } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Link from 'next/link';
 
 const formSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
@@ -43,6 +47,56 @@ const formSchema = z.object({
 });
 
 type FormData = z.infer<typeof formSchema>;
+
+const awardBadges = [
+    { name: 'Leader', imageId: 'final-award-8' },
+    { name: 'High Performer', imageId: 'final-award-9' },
+    { name: 'Best Relationship', imageId: 'final-award-6' },
+    { name: 'Best Support', imageId: 'final-award-7' },
+    { name: 'Momentum Leader', imageId: 'customer-award-3' },
+];
+
+const companyLogos = [
+    { name: 'Unilever', imageId: 'logo-unilever' },
+    { name: 'Teradata', imageId: 'customer-logo-5' },
+    { name: 'Salesforce', imageId: 'logo-salesforce' },
+    { name: 'SAP', imageId: 'logo-sap' },
+    { name: 'P&G', imageId: 'customer-logo-2' },
+    { name: 'Nestle', imageId: 'logo-nestle' },
+    { name: 'Yale University', imageId: 'logo-cornell' },
+    { name: 'Abbott', imageId: 'logo-abbott' },
+    { name: 'T-Mobile', imageId: 'logo-t-mobile' },
+    { name: 'Microsoft', imageId: 'logo-microsoft' },
+    { name: 'Amazon', imageId: 'logo-amazon' },
+];
+
+const testimonials = [
+  {
+    logoId: 'customer-logo-1',
+    quote: "Our account manager was fantastic. He was quick to respond, helpful, and knowledgeable both during the implementation phase and during our initial event. The platform was user-friendly and visually appealing. It is a great platform to bring all of our employees together in one place.",
+    avatarId: 'live-1',
+    name: 'Mary Groover',
+    title: 'Wellness and Communications Manager',
+    company: 'Randstad USA',
+  },
+  {
+    logoId: 'customer-logo-2',
+    quote: "I highly recommend ExpoVerse. From the moment of engagement, I was supported through a well-developed and communicated process using a high-quality product. One of our attendees reported, “the virtual events platform was particularly well done - the next best thing to being there”.",
+    avatarId: 'live-3',
+    name: 'Jane Powles',
+    title: 'Executive Officer',
+    company: 'NSW Science Teachers Association',
+  },
+  {
+    logoId: 'customer-logo-3',
+    quote: "With ExpoVerse virtual ecosystem, we achieved much stronger customer engagement - providing more of an “in-person” feel, enabling attendees to self-select which sessions they'd like to attend and providing them the opportunity to interact in real-time with presenters, staff, and other attendees.",
+    avatarId: 'live-2',
+    name: 'Ben Huyard',
+    title: 'Associate Marketing Manager',
+    company: 'Sage',
+  },
+];
+
 
 export default function RequestDemoPage() {
   const demoImage = findImage('why-expoverse-hero-2');
@@ -269,6 +323,83 @@ export default function RequestDemoPage() {
             </div>
           </section>
         </div>
+
+        <section className="py-20 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <div className="flex flex-wrap justify-center items-center gap-4 mb-8">
+              <Card className="p-3 flex items-center gap-2">
+                  <Image src="https://picsum.photos/seed/sf/32/32" alt="SourceForge" width={24} height={24} />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <span className="font-bold">4.8/5</span>
+              </Card>
+               <Card className="p-3 flex items-center gap-2">
+                  <Image src="https://picsum.photos/seed/g2/32/32" alt="G2" width={24} height={24} />
+                  <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  <span className="font-bold">4.7/5</span>
+              </Card>
+              {awardBadges.map((badge, index) => {
+                const image = findImage(badge.imageId);
+                return (
+                  <Card key={index} className="p-3">
+                    {image && <Image src={image.imageUrl} alt={badge.name} width={100} height={40} data-ai-hint="award badge" />}
+                  </Card>
+                )
+              })}
+            </div>
+
+            <p className="text-lg text-muted-foreground mb-12">ExpoVerse Has Connected Over 58,000 Exhibitors With 48 Million+ Visitors.</p>
+
+            <div className="flex flex-wrap justify-center items-center gap-8 mb-20">
+                {companyLogos.map(logo => {
+                    const image = findImage(logo.imageId);
+                    return image ? (
+                        <Image key={logo.name} src={image.imageUrl} alt={logo.name} width={120} height={40} className="object-contain" data-ai-hint={image.imageHint} />
+                    ) : null;
+                })}
+            </div>
+            
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-12">
+              Join the Ranks of Our Satisfied G2 Customers!
+            </h2>
+            
+            <Carousel opts={{ loop: true }} className="relative">
+              <CarouselContent>
+                {testimonials.map((testimonial, index) => {
+                   const logo = findImage(testimonial.logoId);
+                   const avatar = findImage(testimonial.avatarId);
+                  return(
+                  <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-4">
+                      <Card className="h-full text-left p-8 space-y-6">
+                        {logo && <Image src={logo.imageUrl} alt={testimonial.company} width={100} height={40} className="mb-4" data-ai-hint={logo.imageHint} />}
+                        <p className="text-muted-foreground flex-grow">"{testimonial.quote}"</p>
+                        <div className="flex items-center gap-4">
+                          {avatar && <Avatar>
+                            <AvatarImage src={avatar.imageUrl} alt={testimonial.name} data-ai-hint={avatar.imageHint} />
+                            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                          </Avatar>}
+                          <div>
+                            <p className="font-bold">{testimonial.name}</p>
+                            <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                            <p className="text-sm text-muted-foreground">{testimonial.company}</p>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                )})}
+              </CarouselContent>
+              <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2" />
+              <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2" />
+            </Carousel>
+
+            <div className="mt-12">
+               <Button size="lg" asChild className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
+                <Link href="/request-demo">Request a Quote</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
