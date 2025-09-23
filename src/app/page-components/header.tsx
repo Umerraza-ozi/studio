@@ -2,14 +2,32 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X, Building, Tag, Clapperboard } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Building,
+  Tag,
+  Clapperboard,
+  LayoutGrid,
+  Briefcase,
+  Users,
+  Sparkles,
+  Library,
+  DollarSign,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
+  { href: '#platform', label: 'Platform', icon: LayoutGrid },
+  { href: '#solutions', label: 'Solutions', icon: Briefcase },
+  { href: '#customers', label: 'Customers', icon: Users },
+  { href: '#why-vfairs', label: 'Why vFairs', icon: Sparkles },
+  { href: '#resources', label: 'Resources', icon: Library },
   { href: '#booths', label: 'Booths', icon: Building },
   { href: '#deals', label: 'Deals', icon: Tag },
+  { href: '#pricing', label: 'Pricing', icon: DollarSign },
   { href: '#live', label: 'Live', icon: Clapperboard },
 ];
 
@@ -26,7 +44,7 @@ export function Header() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -38,7 +56,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden lg:flex items-center space-x-4">
           <Button variant="outline" className="border-accent text-accent hover:bg-accent/10 hover:text-accent">
             Login
           </Button>
@@ -48,7 +66,7 @@ export function Header() {
         </div>
 
         {/* Mobile Navigation */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
