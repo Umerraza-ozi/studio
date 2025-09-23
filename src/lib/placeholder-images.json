@@ -225,7 +225,7 @@
     {
       "id": "why-expoverse-hero",
       "description": "Collage of event platform features like webinar, event apps, badge scanning, hybrid and virtual events.",
-      "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/839446f2-7f75-409e-b7d6-9635411a76d8.png",
+      "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/4f80a424-d2c4-4b53-832c-35718a385f52.png",
       "imageHint": "event platform collage"
     },
     {
@@ -365,6 +365,24 @@
       "description": "Collage of event platform features like webinar, event apps, badge scanning, hybrid and virtual events.",
       "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/4f80a424-d2c4-4b53-832c-35718a385f52.png",
       "imageHint": "event platform collage"
+    },
+    {
+      "id": "featured-resource-1",
+      "description": "Abstract graphic for case study",
+      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&q=80",
+      "imageHint": "case study"
+    },
+    {
+      "id": "featured-resource-2",
+      "description": "Facial recognition technology demo",
+      "imageUrl": "https://images.unsplash.com/photo-1563122870-6b4144a420b2?w=400&q=80",
+      "imageHint": "facial recognition"
+    },
+    {
+      "id": "featured-resource-3",
+      "description": "Gartner Magic Quadrant report cover",
+      "imageUrl": "https://images.unsplash.com/photo-1583324113626-4e3516cca697?w=400&q=80",
+      "imageHint": "report cover"
     }
   ]
 }

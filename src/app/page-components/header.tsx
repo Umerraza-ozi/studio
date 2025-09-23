@@ -72,6 +72,10 @@ import {
   Tractor,
   Globe,
   Search,
+  BookOpen,
+  Video,
+  Newspaper,
+  Mail,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -85,13 +89,17 @@ import {
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
+import { findImage } from '@/lib/data';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const navLinks = [
   // { href: '#platform', label: 'Platform', icon: LayoutGrid },
   // { href: '#solutions', label: 'Solutions', icon: Briefcase },
   { href: '/customers', label: 'Customers', icon: Users },
   { href: '/why-expoverse', label: 'Why ExpoVerse', icon: Sparkles },
-  { href: '#resources', label: 'Resources', icon: Library },
+  // { href: '#resources', label: 'Resources', icon: Library },
   { href: '#booths', label: 'Booths', icon: Building },
   { href: '#deals', label: 'Deals', icon: Tag },
   { href: '#pricing', label: 'Pricing', icon: DollarSign },
@@ -205,6 +213,47 @@ const solutionsSections = {
     { icon: Tractor, title: 'Field Marketing' },
   ],
 };
+
+const resourcesSections = {
+  'Resources': [
+    { icon: FileText, title: 'Blog', description: 'Best tips, how-tos and insights' },
+    { icon: BookOpen, title: 'Guides', description: 'Our ultimate guides and playbooks' },
+    { icon: RefreshCcw, title: 'Product Updates', description: 'New feature announcements' },
+    { icon: Video, title: 'Video Demo Library', description: 'vFairs Platform and Feature Demos' },
+    { icon: Tv, title: 'Webinar Series', description: 'Witness vFairs event technology in action' },
+    { icon: Gift, title: 'Free Resources for Event Success', description: '' },
+  ],
+  'More Resources': [
+    { icon: Star, title: 'Case Studies', description: 'vFairs customer success stories' },
+    { icon: Mic, title: 'EpicEvents Podcast', description: 'EpicEvents Podcast by vFairs' },
+    { icon: BrainCircuit, title: 'AI Tools', description: 'Smart tools to speed up marketing', new: true },
+    { icon: Mail, title: 'Join the Newsletter', description: 'Subscribe to the vFairs Newsletter' },
+    { icon: Book, title: 'Event Glossary', description: 'Go to guide for event terminologies' },
+    { icon: Newspaper, title: 'News & Press', description: '' },
+  ]
+};
+
+const featuredResources = [
+  {
+    category: 'Case Study',
+    title: 'How Cadence Boosted Event Engagement & Simplified Setup with vFairs Consolidated Tech Stack',
+    linkText: 'Read Case Study',
+    imageId: 'featured-resource-1'
+  },
+  {
+    category: 'Video Demo',
+    title: 'Facial Recognition',
+    linkText: 'Watch Video',
+    imageId: 'featured-resource-2'
+  },
+  {
+    category: 'Blog',
+    title: 'vFairs Named a Leader in the 2025 Gartner® Magic Quadrant™ for Event Marketing and Management Platforms',
+    linkText: 'Read Article',
+    imageId: 'featured-resource-3'
+  },
+];
+
 
 const mostSearchedTerms = [
   'Badge Printing',
@@ -324,7 +373,7 @@ const PlatformDropdown = () => (
                       <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
                       <div>
                         <p className="font-semibold text-foreground group-hover:text-accent-foreground">{item.title}</p>
-                        {item.description && <p className="text-xs text-muted-foreground group-hover:text-accent-foreground/80">{item.description}</p>}
+                        {item.description && <p className="text-xs text-muted-foreground group-hover:text-accent-foreground">{item.description}</p>}
                       </div>
                     </a>
                   </li>
@@ -386,6 +435,73 @@ const SolutionsDropdown = () => (
   </DropdownMenu>
 );
 
+const ResourcesDropdown = () => (
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <a href="#resources" className="flex items-center transition-colors hover:text-primary">
+        Resources <ChevronDown className="ml-1 h-4 w-4" />
+      </a>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent className="w-screen max-w-5xl p-6 bg-background/90 backdrop-blur-sm" align="start" sideOffset={15}>
+      <div className="grid grid-cols-12 gap-x-8">
+        <div className="col-span-8">
+          <h3 className="font-bold text-sm uppercase text-muted-foreground mb-4">Resources</h3>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+            {Object.values(resourcesSections).flat().map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <a href="#" key={index} className="flex items-start p-2 -mx-2 rounded-md hover:bg-accent group">
+                  <Icon className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground group-hover:text-accent-foreground">
+                      {item.title}
+                      {item.new && <Badge variant="default" className="ml-2 bg-yellow-400 text-yellow-900 hover:bg-yellow-500">New</Badge>}
+                    </p>
+                    {item.description && <p className="text-xs text-muted-foreground group-hover:text-accent-foreground">{item.description}</p>}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+        <div className="col-span-4 bg-background/50 rounded-lg p-4">
+           <h3 className="font-bold text-sm uppercase text-muted-foreground mb-4">Featured Resources</h3>
+           <ScrollArea className="h-[320px] pr-3">
+            <div className="space-y-4">
+                {featuredResources.map((resource, index) => {
+                  const image = findImage(resource.imageId);
+                  return (
+                  <a href="#" key={index} className="block hover:bg-accent/50 p-2 rounded-md group">
+                    <div className="flex items-center gap-4">
+                      {image && (
+                         <Image
+                          src={image.imageUrl}
+                          alt={resource.title}
+                          width={100}
+                          height={75}
+                          className="rounded-md object-cover aspect-[4/3]"
+                          data-ai-hint={image.imageHint}
+                        />
+                      )}
+                      <div>
+                        <p className="text-xs text-muted-foreground">{resource.category}</p>
+                        <p className="font-semibold text-sm leading-tight text-foreground mb-1">{resource.title}</p>
+                        <p className="text-sm font-semibold text-accent group-hover:underline">
+                          {resource.linkText} <ChevronRight className="inline-block h-4 w-4" />
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                  );
+                })}
+            </div>
+           </ScrollArea>
+        </div>
+      </div>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
 const LanguageDropdown = () => {
   const [currentLanguage, setCurrentLanguage] = useState('English');
 
@@ -427,6 +543,7 @@ export function Header() {
         <nav className="hidden lg:flex items-center space-x-6 text-sm font-medium">
           <PlatformDropdown />
           <SolutionsDropdown />
+          <ResourcesDropdown />
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -493,6 +610,14 @@ export function Header() {
                     >
                       <Briefcase className="h-5 w-5 text-primary" />
                       <span>Solutions</span>
+                    </a>
+                     <a
+                      href="#resources"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent transition-colors text-lg"
+                    >
+                      <Library className="h-5 w-5 text-primary" />
+                      <span>Resources</span>
                     </a>
                   {navLinks.map((link) => (
                      <Link
