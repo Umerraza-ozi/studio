@@ -149,3 +149,4 @@ export const footerLinks = {
     'Careers',
   ],
 };
+
