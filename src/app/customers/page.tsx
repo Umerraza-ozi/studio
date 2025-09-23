@@ -7,6 +7,7 @@ import { findImage } from '@/lib/data';
 import { Card } from '@/components/ui/card';
 import { Quote, ChevronRight, ArrowLeft, ArrowRight, Star, Triangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 const awards = [
   { id: 'award-1', name: 'G2 Leader', imageId: 'customer-award-1' },
@@ -144,6 +145,87 @@ const productTours = [
   }
 ];
 
+const footerLinks = {
+  'Core Products': [
+    'Event Registration Software',
+    'Event Ticketing Software',
+    'Mobile Event App',
+    'Badge Printing & Check-in',
+    'Virtual Events Platform',
+    'Webinar Management Platform',
+    'Lead Capture App',
+    'Abstract Management Software',
+  ],
+  'Features': [
+    'Event Planning Tools',
+    'Event Marketing Tools',
+    'Attendee Experience',
+    'Exhibitor & Sponsor Management',
+    'Speaker & Abstract Management',
+    'Floor Plan Builder & Seat Planner',
+    'Facial Recognition Check-Ins',
+    'Event Content Management',
+    'Event Reporting & Analytics',
+    'AI Tools',
+    'Integrations',
+  ],
+  'In-Person Solutions': [
+    'Conference',
+    'Trade Shows',
+    'Job Fairs (Multi-employer)',
+    'Career Fairs (Single-employer)',
+    'Field Marketing',
+    'Sales Kickoffs',
+    'Corporate Events',
+    'Internal Events',
+    'Fundraisers',
+    'Festivals',
+  ],
+  'Virtual Solutions': [
+    'Virtual Conference Platform',
+    'Virtual Trade Show Platform',
+    'Virtual Job Fairs (Multi-employer)',
+    'Virtual Career Fairs (Single-employer)',
+    'Virtual Education Fairs',
+    'Virtual Benefits Fairs',
+    'Virtual Onboarding Fairs',
+  ],
+  'Industries': [
+    'Nonprofit Associations',
+    'Event Agencies & PCOs',
+    'Higher Education',
+    'Information Technology',
+    'Healthcare',
+    'Pharmaceuticals',
+    'Financial Services',
+    'Retail',
+  ],
+  'Resources': [
+    'Video Demo Library',
+    'Customer Stories',
+    'Product Tour',
+    'Product Updates',
+    'Blog',
+    'Guides',
+    'EpicEvents Podcast',
+    'AI-powered Tools',
+  ],
+  'Company': [
+    'Why vFairs',
+    'vFairs Pricing',
+    'Request a Demo',
+    'Contact Us',
+    'Our Customer Support',
+    'Meet vFairs at events',
+    'Submit an RFP',
+    'Customer Referral Program',
+    'vFairs Affiliate Program',
+    'A/V Production Partners',
+    'Careers',
+  ],
+};
+
+
 const G2AwardCard = ({ title, category, color }: { title: string, category: string, color: string }) => {
     const colorClasses: { [key: string]: string } = {
         teal: 'border-t-teal-500',
@@ -174,6 +256,73 @@ const StarRating = ({ rating, className }: { rating: number, className?: string 
     ))}
   </div>
 );
+
+
+const FatFooter = () => {
+  return (
+    <section className="bg-background py-16">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Column 1 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Core Products</h3>
+            <ul className="space-y-2">
+              {footerLinks['Core Products'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-lg mt-8 mb-4">Features</h3>
+            <ul className="space-y-2">
+              {footerLinks['Features'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 2 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Solutions</h3>
+            <h4 className="font-semibold mb-2">In-Person Solutions</h4>
+            <ul className="space-y-2">
+              {footerLinks['In-Person Solutions'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h4 className="font-semibold mt-6 mb-2">Virtual Solutions</h4>
+            <ul className="space-y-2">
+              {footerLinks['Virtual Solutions'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 3 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Industries</h3>
+            <ul className="space-y-2">
+              {footerLinks['Industries'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-lg mt-8 mb-4">Resources</h3>
+            <ul className="space-y-2">
+              {footerLinks['Resources'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+          {/* Column 4 */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Company</h3>
+            <ul className="space-y-2">
+              {footerLinks['Company'].map(link => (
+                <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 
 export default function CustomersPage() {
@@ -607,6 +756,7 @@ export default function CustomersPage() {
           </div>
         </section>
 
+        <FatFooter />
 
       </main>
       <Footer />
