@@ -43,7 +43,7 @@ const customerLogos = [
   { id: 'logo-12', name: 'Company L', imageId: 'customer-logo-1' },
 ];
 
-const moreCustomerLogos = [
+export const moreCustomerLogos = [
   { id: 'more-logo-1', name: 'IE Business School', imageId: 'customer-logo-1' },
   { id: 'more-logo-2', name: 'Unilever', imageId: 'customer-logo-2' },
   { id: 'more-logo-3', name: 'Hilti', imageId: 'customer-logo-3' },
@@ -78,7 +78,7 @@ const moreCustomerLogos = [
   { id: 'more-logo-32', name: 'Pearson', imageId: 'customer-logo-2' },
 ];
 
-const testimonials = [
+export const testimonials = [
   {
     quote: "ExpoVerse transformed our virtual events. The engagement was incredible!",
     name: "John Smith",
@@ -130,7 +130,7 @@ const g2Awards = [
     { title: 'Easiest Setup', category: 'Small Business', color: 'blue' },
 ];
 
-const productTours = [
+export const productTours = [
   {
     title: 'Virtual Event Platform',
     imageId: 'product-tour-1',
@@ -145,7 +145,7 @@ const productTours = [
   }
 ];
 
-const footerLinks = {
+export const footerLinks = {
   'Core Products': [
     'Event Registration Software',
     'Event Ticketing Software',
@@ -763,3 +763,5 @@ export default function CustomersPage() {
     </div>
   );
 }
+
+    
