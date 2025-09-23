@@ -63,6 +63,10 @@ const industries = ['All Industries', 'Non-Profit Organization Management', 'Inf
 
 
 export default function CustomersPage() {
+  const jvsLogo = findImage('customer-logo-3');
+  const womanAtLaptop = findImage('live-1');
+  const manInInterview = findImage('live-2');
+
   return (
     <div className="flex flex-col min-h-dvh bg-background overflow-x-hidden">
       <Header />
@@ -244,6 +248,55 @@ export default function CustomersPage() {
               </div>
            </div>
         </section>
+
+        {/* JVS Toronto Testimonial Section */}
+        <section className="py-24 bg-background/80">
+          <div className="container mx-auto px-4 text-center">
+            <h3 className="text-lg font-bold text-primary">JVS Toronto</h3>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">
+              Hired Top Talent On-Site And Online Through A Hybrid Job Fair
+            </h2>
+          </div>
+          <div className="container mx-auto px-4 mt-12 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <Quote className="w-12 h-12 text-muted-foreground/50" />
+              <p className="text-lg text-muted-foreground my-4">
+                "Having the ability to print QR codes made the event run smoothly. We had people lining up who hadn't registered prior to the event. They would just scan the QR code and have a smooth entrance to the job fair, reducing a lot of stress on their side"
+              </p>
+              <Quote className="w-12 h-12 text-muted-foreground/50 ml-auto" />
+              <div className="mt-8">
+                <p className="font-bold text-lg">Ana Bernstein</p>
+                <p className="text-muted-foreground">Director, JVS</p>
+                {jvsLogo && <Image src={jvsLogo.imageUrl} alt="JVS Toronto Logo" width={100} height={40} className="mt-4" data-ai-hint={jvsLogo.imageHint}/>}
+              </div>
+            </div>
+            <div className="relative h-96">
+              {womanAtLaptop && (
+                 <Image
+                  src={womanAtLaptop.imageUrl}
+                  alt="Woman at laptop"
+                  width={300}
+                  height={200}
+                  className="rounded-lg shadow-lg absolute top-0 left-0"
+                  data-ai-hint={womanAtLaptop.imageHint}
+                />
+              )}
+               {manInInterview && (
+                 <Image
+                  src={manInInterview.imageUrl}
+                  alt="Man in an interview"
+                  width={300}
+                  height={200}
+                  className="rounded-lg shadow-lg absolute bottom-0 right-0 border-4 border-background"
+                   data-ai-hint={manInInterview.imageHint}
+                />
+              )}
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/10 rounded-full -z-10"></div>
+               <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-accent/10 rounded-lg -z-10 transform rotate-45"></div>
+            </div>
+          </div>
+        </section>
+
 
       </main>
       <Footer />
