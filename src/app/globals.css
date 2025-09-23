@@ -44,7 +44,7 @@ body {
   }
 
   .dark {
-    --background: 224 44% 15%;
+    --background: 224 44% 10%;
     --foreground: 0 0% 98%;
     --card: 240 30% 15%;
     --card-foreground: 0 0% 98%;

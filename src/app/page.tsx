@@ -1,3 +1,5 @@
+
+import { Header } from './page-components/header';
 import { Hero } from './page-components/hero';
 import { LiveNowCarousel } from './page-components/live-now-carousel';
 import { TrendingPromotions } from './page-components/trending-promotions';
@@ -8,6 +10,7 @@ import { Footer } from './page-components/footer';
 export default function Home() {
   return (
     <div className="flex flex-col min-h-dvh bg-background overflow-x-hidden">
+      <Header />
       <main className="flex-grow">
         <Hero />
         <StatsBar />
