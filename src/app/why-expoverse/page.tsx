@@ -14,7 +14,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { testimonials, productTours, moreCustomerLogos, footerLinks, ExportedFooterLinks } from '@/app/customers/page';
+import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/app/customers/page';
 
 
 const investmentLogos = [
@@ -45,13 +45,13 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Core Products</h3>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Core Products'].map(link => (
+              {footerLinks['Core Products'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h3 className="font-bold text-lg mt-8 mb-4">Features</h3>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Features'].map(link => (
+              {footerLinks['Features'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -61,13 +61,13 @@ const FatFooter = () => {
             <h3 className="font-bold text-lg mb-4">Solutions</h3>
             <h4 className="font-semibold mb-2">In-Person Solutions</h4>
             <ul className="space-y-2">
-              {ExportedFooterLinks['In-Person Solutions'].map(link => (
+              {footerLinks['In-Person Solutions'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h4 className="font-semibold mt-6 mb-2">Virtual Solutions</h4>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Virtual Solutions'].map(link => (
+              {footerLinks['Virtual Solutions'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -76,13 +76,13 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Industries</h3>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Industries'].map(link => (
+              {footerLinks['Industries'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
             <h3 className="font-bold text-lg mt-8 mb-4">Resources</h3>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Resources'].map(link => (
+              {footerLinks['Resources'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -91,7 +91,7 @@ const FatFooter = () => {
           <div>
             <h3 className="font-bold text-lg mb-4">Company</h3>
             <ul className="space-y-2">
-              {ExportedFooterLinks['Company'].map(link => (
+              {footerLinks['Company'].map(link => (
                 <li key={link}><Link href="#" className="text-muted-foreground hover:text-primary">{link}</Link></li>
               ))}
             </ul>
@@ -491,5 +491,3 @@ export default function WhyExpoVersePage() {
     </div>
   );
 }
-
-    
