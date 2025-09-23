@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { findImage } from '@/lib/data';
 import { Card } from '@/components/ui/card';
-import { Quote, ChevronRight } from 'lucide-react';
+import { Quote, ChevronRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const awards = [
   { id: 'award-1', name: 'G2 Leader', imageId: 'customer-award-1' },
@@ -60,6 +61,49 @@ const stats = [
 
 const regions = ['All Regions', 'USA', 'Canada', 'EU', 'Pacific', 'South East Asia', 'Middle East', 'Africa', 'Saudi Arabia'];
 const industries = ['All Industries', 'Non-Profit Organization Management', 'Information Technology & Services', 'Health, Wellness & Fitness', 'Education', 'Food & Beverages', 'Human Resources', 'Research', 'Publishing'];
+
+const g2Awards = [
+    { title: 'Best Relationship', category: 'Small Business', color: 'teal' },
+    { title: 'Leader', category: 'Small Business', color: 'orange' },
+    { title: 'Momentum Leader', category: 'Enterprise', color: 'yellow' },
+    { title: 'Easiest Setup', category: 'Enterprise', color: 'blue' },
+    { title: 'Highest User Adoption', category: 'Enterprise', color: 'indigo' },
+    { title: 'Regional Leader', category: 'Southeast Asia', color: 'rose' },
+    { title: 'Regional Leader', category: 'Canada', color: 'pink' },
+    { title: 'Users Most Likely To Recommend', category: 'Enterprise', color: 'purple' },
+    { title: 'Regional Leader', category: 'Europe', color: 'rose' },
+    { title: 'Regional Leader', category: 'United Kingdom', color: 'pink' },
+    { title: 'Leader', category: 'Enterprise', color: 'orange' },
+    { title: 'High Performer', category: 'EMEA', color: 'fuchsia' },
+    { title: 'Best Support', category: 'Enterprise', color: 'cyan' },
+    { title: 'Leader', category: 'Mid-Market', color: 'yellow' },
+    { title: 'Best Relationship', category: '', color: 'teal' },
+    { title: 'Best Usability', category: 'Small Business', color: 'yellow' },
+    { title: 'Easiest Setup', category: 'Small Business', color: 'blue' },
+];
+
+const G2AwardCard = ({ title, category, color }: { title: string, category: string, color: string }) => {
+    const colorClasses: { [key: string]: string } = {
+        teal: 'border-t-teal-500',
+        orange: 'border-t-orange-500',
+        yellow: 'border-t-yellow-500',
+        blue: 'border-t-blue-500',
+        indigo: 'border-t-indigo-500',
+        rose: 'border-t-rose-500',
+        pink: 'border-t-pink-500',
+        purple: 'border-t-purple-500',
+        fuchsia: 'border-t-fuchsia-500',
+        cyan: 'border-t-cyan-500',
+    };
+
+    return (
+        <div className="bg-card p-3 shadow-md rounded-lg text-center border-t-4" style={{ borderColor: color }}>
+            <Badge variant="outline" className="text-xs mb-2">FALL 2025</Badge>
+            <p className="font-bold text-sm">{title}</p>
+            <p className="text-xs text-muted-foreground uppercase">{category}</p>
+        </div>
+    );
+};
 
 
 export default function CustomersPage() {
@@ -293,6 +337,42 @@ export default function CustomersPage() {
               )}
                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/10 rounded-full -z-10"></div>
                <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-accent/10 rounded-lg -z-10 transform rotate-45"></div>
+            </div>
+          </div>
+        </section>
+
+        {/* What Our Customers Are Saying Section */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+              {g2Awards.map((award, index) => (
+                <G2AwardCard key={index} {...award} />
+              ))}
+            </div>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">
+                What Our Customers Are Saying
+              </h2>
+              <p className="text-muted-foreground mb-8">
+                Customer reviews from Capterra and G2
+              </p>
+              <div className="relative">
+                <p className="text-lg text-muted-foreground italic border-l-4 border-primary pl-6">
+                  "The vFairs platform made it possible for sponsors to get exposure and attendees to network with one another."
+                </p>
+                <div className="mt-6">
+                  <p className="font-bold text-lg">Shannon T.</p>
+                  <p className="text-muted-foreground">Catering and Events Sales Manager</p>
+                </div>
+                <div className="flex gap-4 mt-8">
+                   <Button variant="outline" size="icon" className="rounded-full h-12 w-12">
+                    <ArrowLeft />
+                  </Button>
+                  <Button variant="outline" size="icon" className="rounded-full h-12 w-12">
+                    <ArrowRight />
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
