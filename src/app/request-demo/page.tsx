@@ -313,7 +313,7 @@ export default function RequestDemoPage() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600"
+                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg"
                     >
                       Request a Demo
                     </Button>
@@ -394,7 +394,7 @@ export default function RequestDemoPage() {
             </Carousel>
 
             <div className="mt-12">
-               <Button size="lg" asChild className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
+               <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg">
                 <Link href="/request-demo">Request a Quote</Link>
               </Button>
             </div>

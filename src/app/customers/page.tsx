@@ -599,7 +599,7 @@ export default function CustomersPage() {
               })}
             </div>
             <div className="mt-16">
-              <Button size="lg" asChild className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
+              <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg">
                 <Link href="/request-demo">Get a Personalized Demo</Link>
               </Button>
             </div>
