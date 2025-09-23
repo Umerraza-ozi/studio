@@ -14,7 +14,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/app/customers/page';
+import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/lib/shared-data';
 
 
 const investmentLogos = [
@@ -140,7 +140,7 @@ export default function WhyExpoVersePage() {
             <div>
                 {heroImage && (
                     <Image
-                        src="https://storage.googleapis.com/devo-st-showcase-prod/1722241697298_0_original.png"
+                        src={heroImage.imageUrl}
                         alt={heroImage.description}
                         width={600}
                         height={450}
