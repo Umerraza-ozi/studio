@@ -21,6 +21,12 @@ const customerLogos = [
   { id: 'logo-4', name: 'Company D', imageId: 'customer-logo-4' },
   { id: 'logo-5', name: 'Company E', imageId: 'customer-logo-5' },
   { id: 'logo-6', name: 'Company F', imageId: 'customer-logo-6' },
+  { id: 'logo-7', name: 'Company G', imageId: 'customer-logo-2' },
+  { id: 'logo-8', name: 'Company H', imageId: 'customer-logo-3' },
+  { id: 'logo-9', name: 'Company I', imageId: 'customer-logo-4' },
+  { id: 'logo-10', name: 'Company J', imageId: 'customer-logo-5' },
+  { id: 'logo-11', name: 'Company K', imageId: 'customer-logo-6' },
+  { id: 'logo-12', name: 'Company L', imageId: 'customer-logo-1' },
 ];
 
 const testimonials = [
@@ -103,7 +109,7 @@ export default function CustomersPage() {
           <div className="container mx-auto px-4 text-center">
             <h3 className="text-muted-foreground font-semibold">POWERED BY THE ORGANIZATIONS WE SERVE</h3>
             <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
-              {customerLogos.map(logo => {
+              {customerLogos.slice(0, 6).map(logo => {
                 const image = findImage(logo.imageId);
                 return image ? (
                   <Image
@@ -153,6 +159,41 @@ export default function CustomersPage() {
             </div>
           </div>
         </section>
+
+        {/* Customer Success Section */}
+        <section className="py-20 bg-background">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-4">
+              Our Customers <span className="text-primary">Success</span>
+            </h2>
+            <p className="text-lg text-muted-foreground text-center mb-12">
+              See how our customers have achieved success through ExpoVerse.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {customerLogos.map((logo) => {
+                const image = findImage(logo.imageId);
+                return (
+                  <Card key={logo.id} className="flex flex-col items-center justify-center p-6 text-center h-48 space-y-4">
+                    {image ? (
+                      <Image
+                        src={image.imageUrl}
+                        alt={logo.name}
+                        width={130}
+                        height={50}
+                        className="mx-auto"
+                        data-ai-hint={image.imageHint}
+                      />
+                    ) : (
+                      <div className="h-[50px] flex items-center justify-center font-bold">{logo.name}</div>
+                    )}
+                    <Button variant="outline" size="sm">See Case Study</Button>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
 
         {/* Stats Section */}
         <section className="py-20 bg-primary/5">
