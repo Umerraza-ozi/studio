@@ -595,10 +595,6 @@ export function Header() {
                      <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
                       <span className="text-2xl font-bold font-headline text-primary">ExpoVerse</span>
                     </Link>
-                    <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)}>
-                      <X className="h-6 w-6" />
-                      <span className="sr-only">Close menu</span>
-                    </Button>
                   </div>
 
                   <nav className="flex flex-col space-y-2">
