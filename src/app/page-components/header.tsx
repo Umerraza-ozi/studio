@@ -70,6 +70,7 @@ import {
   Youtube,
   Tractor,
   Globe,
+  Search,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -348,6 +349,10 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center space-x-4">
+           <Button variant="ghost" size="icon">
+              <Search className="h-5 w-5" />
+              <span className="sr-only">Search</span>
+            </Button>
           <Button variant="outline" className="border-accent text-accent hover:bg-accent/10 hover:text-accent">
             Login
           </Button>
