@@ -15,6 +15,18 @@ const awards = [
   { id: 'award-4', name: 'High Performer', imageId: 'customer-award-4' },
 ];
 
+const finalAwards = [
+  { id: 'final-award-1', name: 'GetApp', imageId: 'final-award-1' },
+  { id: 'final-award-2', name: 'Review Madness', imageId: 'final-award-2' },
+  { id: 'final-award-3', name: 'Capterra', imageId: 'final-award-3' },
+  { id: 'final-award-4', name: 'Software Advice', imageId: 'final-award-4' },
+  { id: 'final-award-5', name: 'Gartner', imageId: 'final-award-5' },
+  { id: 'final-award-6', name: 'Partner', imageId: 'final-award-6' },
+  { id: 'final-award-7', name: 'SourceForge', imageId: 'final-award-7' },
+  { id: 'final-award-8', name: 'G2 High Performer', imageId: 'final-award-8' },
+  { id: 'final-award-9', name: 'G2 Best Support', imageId: 'final-award-9' },
+];
+
 const customerLogos = [
   { id: 'logo-1', name: 'Company A', imageId: 'customer-logo-1' },
   { id: 'logo-2', name: 'Company B', imageId: 'customer-logo-2' },
@@ -560,6 +572,37 @@ export default function CustomersPage() {
                   </div>
                 ) : <div className="h-16 flex justify-center items-center font-semibold text-muted-foreground">{logo.name}</div>;
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Final Awards Section */}
+        <section className="py-24 bg-primary/5">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold font-headline mb-12">
+              Revolutionize Your Events with the Top-Rated Hybrid, In-Person and Virtual Events Platform
+            </h2>
+            <div className="flex flex-wrap justify-center items-center gap-8">
+              {finalAwards.map(award => {
+                const image = findImage(award.imageId);
+                return image ? (
+                  <div key={award.id} className="flex justify-center items-center h-24">
+                    <Image
+                      src={image.imageUrl}
+                      alt={award.name}
+                      width={120}
+                      height={120}
+                      className="object-contain"
+                      data-ai-hint={image.imageHint}
+                    />
+                  </div>
+                ) : null;
+              })}
+            </div>
+            <div className="mt-16">
+              <Button size="lg" className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-lg hover:from-orange-600 hover:to-pink-600">
+                Get a Personalized Demo
+              </Button>
             </div>
           </div>
         </section>
