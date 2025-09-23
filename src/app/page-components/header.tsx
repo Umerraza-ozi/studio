@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import React from 'react';
 import {
   Menu,
@@ -216,21 +216,44 @@ const mostSearchedTerms = [
   'Virtual Events',
 ];
 
-const SearchBar = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+const SearchBar = ({ isOpen, onClose, triggerRef }: { isOpen: boolean, onClose: () => void, triggerRef: React.RefObject<HTMLButtonElement> }) => {
   const [animationClass, setAnimationClass] = useState('');
+  const searchBarRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (isOpen) {
       setAnimationClass('animate-slide-down');
-    } else if (animationClass) { // Only animate-out if it has animated-in
+    } else if (animationClass) { 
       setAnimationClass('animate-slide-up');
     }
   }, [isOpen, animationClass]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchBarRef.current &&
+        !searchBarRef.current.contains(event.target as Node) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(event.target as Node)
+      ) {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, onClose, triggerRef]);
 
   if (!animationClass) return null;
 
   return (
     <div
+      ref={searchBarRef}
       onAnimationEnd={() => !isOpen && setAnimationClass('')}
       className={cn(
         'absolute top-full left-0 w-full bg-background shadow-md border-b',
@@ -389,6 +412,7 @@ const LanguageDropdown = () => {
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -415,7 +439,7 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center space-x-4">
-           <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
+           <Button ref={searchTriggerRef} variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
               <Search className="h-5 w-5" />
               <span className="sr-only">Search</span>
             </Button>
@@ -430,7 +454,7 @@ export function Header() {
 
         {/* Mobile Navigation */}
         <div className="lg:hidden flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
+          <Button ref={searchTriggerRef} variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)}>
               <Search className="h-5 w-5" />
               <span className="sr-only">Search</span>
           </Button>
@@ -492,7 +516,7 @@ export function Header() {
           </Sheet>
         </div>
       </div>
-      <SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} triggerRef={searchTriggerRef} />
     </header>
   );
 }
