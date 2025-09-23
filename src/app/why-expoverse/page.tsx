@@ -1,5 +1,6 @@
 
 
+
 import { Header } from '@/app/page-components/header';
 import { Footer } from '@/app/page-components/footer';
 import Image from 'next/image';
@@ -367,26 +368,37 @@ export default function WhyExpoVersePage() {
                     </p>
                 </div>
                  <div className="grid md:grid-cols-2 gap-8 items-start">
-                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
-                        <AccordionItem value="item-1" className="bg-card p-4 rounded-lg">
-                            <AccordionTrigger className="font-bold text-lg">Scalable High-performance Platform</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Our platform can handle events of any size, from small meetings to large-scale conferences with thousands of attendees.
-                            </AccordionContent>
-                        </AccordionItem>
-                         <AccordionItem value="item-2" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Global Reach With Multilingual Support</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Reach a global audience with our platform's support for multiple languages and regional settings.
-                            </AccordionContent>
-                        </AccordionItem>
-                         <AccordionItem value="item-3" className="bg-card p-4 rounded-lg mt-4">
-                            <AccordionTrigger className="font-bold text-lg">Mobile App For In-Person &amp; Hybrid Events</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
-                            Engage your attendees on the go with our fully-featured mobile event app.
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                    <div className="space-y-4">
+                        <Accordion type="single" collapsible defaultValue="item-1" className="w-full space-y-4">
+                            <AccordionItem value="item-1" className="bg-card p-4 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-bold text-lg hover:no-underline">Easy Event Registrations, Smooth Check-ins</AccordionTrigger>
+                                <AccordionContent className="text-muted-foreground pt-2">
+                                Gather attendee registrations with bespoke landing pages, then print and scan custom badges in real-time to seamlessly check in registered attendees.
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                        <Accordion type="single" collapsible className="w-full space-y-2">
+                            <AccordionItem value="item-2" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Immersive Virtual Event Platform</AccordionTrigger>
+                                <AccordionContent>Content for Immersive Virtual Event Platform.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-3" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Onsite Services & Innovative Mobile App</AccordionTrigger>
+                                <AccordionContent>Content for Onsite Services & Innovative Mobile App.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-4" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Unique Networking Features</AccordionTrigger>
+                                <AccordionContent>Content for Unique Networking Features.</AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-5" className="bg-card/50 p-3 rounded-lg border-b-0">
+                                <AccordionTrigger className="font-semibold text-md hover:no-underline">Event Marketing Tools</AccordionTrigger>
+                                <AccordionContent>Content for Event Marketing Tools.</AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                        <Button variant="link" className="text-accent hover:text-accent/90 px-0 font-semibold">
+                            See All Features <ChevronRight className="ml-1 h-4 w-4" />
+                        </Button>
+                    </div>
                      <div className="relative min-h-[400px]">
                         {epicExperiences && <Image src={epicExperiences.imageUrl} alt={epicExperiences.description} fill objectFit="cover" className="rounded-lg" data-ai-hint={epicExperiences.imageHint}/>}
                     </div>
