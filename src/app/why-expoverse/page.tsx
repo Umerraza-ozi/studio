@@ -19,25 +19,25 @@ import { testimonials, productTours, moreCustomerLogos, footerLinks } from '@/li
 
 
 const trustedLogos = [
-  { id: 'g2-momentum-leader', name: 'Momentum Leader' },
-  { id: 'g2-leader', name: 'Leader' },
-  { id: 'g2-high-performer', name: 'High Performer' },
-  { id: 'g2-best-relationship', name: 'Best Relationship' },
-  { id: 'g2-best-support', name: 'Best Support' },
-  { id: 'gartner-peer-insights', name: 'Gartner Peer Insights' },
+  { id: 'g2-momentum-leader', name: 'Momentum Leader', imageId: 'g2-momentum-leader' },
+  { id: 'g2-leader', name: 'Leader', imageId: 'g2-leader' },
+  { id: 'g2-high-performer', name: 'High Performer', imageId: 'g2-high-performer' },
+  { id: 'g2-best-relationship', name: 'Best Relationship', imageId: 'g2-best-relationship' },
+  { id: 'g2-best-support', name: 'Best Support', imageId: 'g2-best-support' },
+  { id: 'gartner-peer-insights', name: 'Gartner Peer Insights', imageId: 'gartner-peer-insights' },
 ];
 
 const trustedCompanyLogos = [
-  { id: 'logo-sap', name: 'SAP' },
-  { id: 'logo-nestle', name: 'Nestle' },
-  { id: 'logo-cornell', name: 'Cornell University' },
-  { id: 'logo-abbott', name: 'Abbott' },
-  { id: 'logo-t-mobile', name: 'T-Mobile' },
-  { id: 'logo-salesforce', name: 'Salesforce' },
-  { id: 'logo-unilever', name: 'Unilever' },
-  { id: 'logo-amazon', name: 'Amazon' },
-  { id: 'logo-harbor-wholesale', name: 'Harbor Wholesale' },
-  { id: 'logo-microsoft', name: 'Microsoft' },
+  { id: 'logo-sap', name: 'SAP', imageId: 'logo-sap' },
+  { id: 'logo-nestle', name: 'Nestle', imageId: 'logo-nestle' },
+  { id: 'logo-cornell', name: 'Cornell University', imageId: 'logo-cornell' },
+  { id: 'logo-abbott', name: 'Abbott', imageId: 'logo-abbott' },
+  { id: 'logo-t-mobile', name: 'T-Mobile', imageId: 'logo-t-mobile' },
+  { id: 'logo-salesforce', name: 'Salesforce', imageId: 'logo-salesforce' },
+  { id: 'logo-unilever', name: 'Unilever', imageId: 'logo-unilever' },
+  { id: 'logo-amazon', name: 'Amazon', imageId: 'logo-amazon' },
+  { id: 'logo-harbor-wholesale', name: 'Harbor Wholesale', imageId: 'logo-harbor-wholesale' },
+  { id: 'logo-microsoft', name: 'Microsoft', imageId: 'logo-microsoft' },
 ];
 
 
@@ -137,10 +137,10 @@ export default function WhyExpoVersePage() {
         <section className="py-20 bg-background/50">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
+              <h1 className="text-4xl md:text-5xl font-bold font-headline text-white">
                 Why ExpoVerse?
               </h1>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg text-white/80">
                 We empower organizations of all sizes to host engaging virtual, hybrid and in-person events to achieve their goals. All from a single platform.
               </p>
               <div className="flex items-center gap-6 mt-8">
@@ -174,7 +174,7 @@ export default function WhyExpoVersePage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className="flex flex-wrap justify-center items-center gap-4">
                     {trustedLogos.map(award => {
-                        const image = findImage(award.id);
+                        const image = findImage(award.imageId);
                         return image ? (
                         <div key={award.id} className="flex justify-center items-center h-28">
                             <Image
@@ -191,7 +191,7 @@ export default function WhyExpoVersePage() {
                 </div>
                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-8 items-center">
                     {trustedCompanyLogos.map(logo => {
-                        const image = findImage(logo.id);
+                        const image = findImage(logo.imageId);
                         return image ? (
                         <div key={logo.id} className="flex justify-center items-center">
                             <Image
