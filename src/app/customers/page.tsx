@@ -58,6 +58,10 @@ const stats = [
   { value: '300K+', label: 'Hours of Video Streamed' },
 ]
 
+const regions = ['All Regions', 'USA', 'Canada', 'EU', 'Pacific', 'South East Asia', 'Middle East', 'Africa', 'Saudi Arabia'];
+const industries = ['All Industries', 'Non-Profit Organization Management', 'Information Technology & Services', 'Health, Wellness & Fitness', 'Education', 'Food & Beverages', 'Human Resources', 'Research', 'Publishing'];
+
+
 export default function CustomersPage() {
   return (
     <div className="flex flex-col min-h-dvh bg-background overflow-x-hidden">
@@ -169,27 +173,51 @@ export default function CustomersPage() {
             <p className="text-lg text-muted-foreground text-center mb-12">
               See how our customers have achieved success through ExpoVerse.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {customerLogos.map((logo) => {
-                const image = findImage(logo.imageId);
-                return (
-                  <Card key={logo.id} className="flex flex-col items-center justify-center p-6 text-center h-48 space-y-4">
-                    {image ? (
-                      <Image
-                        src={image.imageUrl}
-                        alt={logo.name}
-                        width={130}
-                        height={50}
-                        className="mx-auto"
-                        data-ai-hint={image.imageHint}
-                      />
-                    ) : (
-                      <div className="h-[50px] flex items-center justify-center font-bold">{logo.name}</div>
-                    )}
-                    <Button variant="outline" size="sm">See Case Study</Button>
-                  </Card>
-                );
-              })}
+            <div className="grid md:grid-cols-4 gap-8">
+               <div className="md:col-span-1 space-y-8">
+                  <div>
+                    <h3 className="font-bold text-lg mb-4">Region</h3>
+                    <div className="space-y-2">
+                      {regions.map((region, index) => (
+                        <Button key={index} variant={index === 0 ? "secondary" : "ghost"} className="w-full justify-start">
+                          {region}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                   <div>
+                    <h3 className="font-bold text-lg mb-4">Industry</h3>
+                    <div className="space-y-2">
+                      {industries.map((industry, index) => (
+                         <Button key={index} variant={index === 0 ? "secondary" : "ghost"} className="w-full justify-start text-left h-auto">
+                          {industry}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+               </div>
+               <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                 {customerLogos.map((logo) => {
+                  const image = findImage(logo.imageId);
+                  return (
+                    <Card key={logo.id} className="flex flex-col items-center justify-center p-6 text-center h-48 space-y-4">
+                      {image ? (
+                        <Image
+                          src={image.imageUrl}
+                          alt={logo.name}
+                          width={130}
+                          height={50}
+                          className="mx-auto"
+                          data-ai-hint={image.imageHint}
+                        />
+                      ) : (
+                        <div className="h-[50px] flex items-center justify-center font-bold">{logo.name}</div>
+                      )}
+                      <Button variant="outline" size="sm">See Case Study</Button>
+                    </Card>
+                  );
+                })}
+               </div>
             </div>
           </div>
         </section>
