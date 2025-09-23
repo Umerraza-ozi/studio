@@ -107,7 +107,7 @@ const navLinks = [
   { href: '/why-expoverse', label: 'Why ExpoVerse', icon: Sparkles },
   // { href: '#resources', label: 'Resources', icon: Library },
   { href: '#booths', label: 'Booths', icon: Building },
-  { href: '#deals', label: 'Deals', icon: Tag },
+  { href: '/deals', label: 'Deals', icon: Tag },
   { href: '#pricing', label: 'Pricing', icon: DollarSign },
   { href: '#live', label: 'Live', icon: Clapperboard },
 ];
@@ -608,15 +608,19 @@ export function Header() {
                           {Object.entries(platformSections).map(([sectionTitle, items]) => (
                             <div key={sectionTitle} className="mt-2">
                               <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
+                              <ul className="space-y-1">
                               {items.map((item, index) => {
                                 if (item.isSeparator) return <DropdownMenuSeparator key={`sep-mob-${index}`} className="my-2" />;
                                 return (
-                                  <a href="#" key={item.title} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                    <item.icon className="h-4 w-4 text-primary" />
-                                    <span>{item.title}</span>
-                                  </a>
+                                  <li key={item.title}>
+                                    <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                      <item.icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                      <span>{item.title}</span>
+                                    </a>
+                                  </li>
                                 );
                               })}
+                              </ul>
                             </div>
                           ))}
                         </AccordionContent>
@@ -631,12 +635,16 @@ export function Header() {
                           {Object.entries(solutionsSections).map(([sectionTitle, items]) => (
                             <div key={sectionTitle} className="mt-2">
                               <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
-                              {items.map((item, index) => (
-                                <a href="#" key={item.title} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                  <item.icon className="h-4 w-4 text-primary" />
-                                  <span>{item.title}</span>
-                                </a>
+                              <ul className="space-y-1">
+                              {items.map((item) => (
+                                <li key={item.title}>
+                                  <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                    <item.icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                    <span>{item.title}</span>
+                                  </a>
+                                </li>
                               ))}
+                              </ul>
                             </div>
                           ))}
                         </AccordionContent>
@@ -648,12 +656,16 @@ export function Header() {
                           <span>Resources</span>
                         </AccordionTrigger>
                         <AccordionContent className="pl-8 text-sm">
+                          <ul className="space-y-1">
                            {Object.values(resourcesSections).flat().map((item, index) => (
-                              <a href="#" key={index} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                <item.icon className="h-4 w-4 text-primary" />
+                             <li key={index}>
+                              <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                <item.icon className="h-4 w-4 text-primary flex-shrink-0" />
                                 <span>{item.title}</span>
                               </a>
+                              </li>
                             ))}
+                            </ul>
                         </AccordionContent>
                       </AccordionItem>
                     </Accordion>
