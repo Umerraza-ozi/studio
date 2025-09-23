@@ -167,7 +167,7 @@ export default function WhyExpoVersePage() {
           </div>
         </section>
 
-        {/* Trusted by Organizations Section */}
+        {/* Trusted by top organizations Section */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4 text-center">
             <h3 className="text-2xl font-bold mb-8">Trusted by top organizations &amp; recognized on G2</h3>
@@ -312,7 +312,7 @@ export default function WhyExpoVersePage() {
                     <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Out Of This World Customer Support</h2>
                     <p className="text-lg text-muted-foreground mb-6">Our dedicated event success team is with you every step of the way to ensure your event runs smoothly.</p>
                     <Button variant="link" className="text-accent hover:text-accent/90 text-lg font-semibold px-0">
-                        Learn More <ChevronRight className="ml-2 h-5 w-5" />
+                        See All Customer Stories <ChevronRight className="ml-2 h-5 w-5" />
                     </Button>
                 </div>
                 <div className="relative flex justify-center items-center">
