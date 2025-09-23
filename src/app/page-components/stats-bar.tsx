@@ -32,7 +32,7 @@ export function StatsBar() {
           {statItems.map((item, index) => (
             <div key={index} className="flex flex-col items-center">
               <item.icon className="w-8 h-8 md:w-10 md:h-10 text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]" />
-              <p className="text-2xl md:text-4xl font-bold font-headline mt-2 text-primary-foreground">
+              <p className="text-2xl md:text-4xl font-bold font-headline mt-2 text-foreground">
                 {item.value.toLocaleString()}
                 {index === 1 || index === 2 ? '+' : ''}
               </p>
