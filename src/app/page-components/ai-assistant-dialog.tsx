@@ -64,7 +64,7 @@ export function AiAssistantDialog() {
           variant="default"
           className="rounded-full w-20 h-20 bg-primary p-0 shadow-lg hover:scale-110 transition-transform duration-300 hover:bg-primary/90"
         >
-          <Bot className="h-10 w-10 text-primary-foreground" />
+          <Bot className="h-14 w-14 text-primary-foreground" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[625px] glassmorphism">
