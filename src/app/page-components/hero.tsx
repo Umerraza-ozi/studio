@@ -10,7 +10,7 @@ export function Hero() {
   const heroBg = findImage('hero-background');
 
   return (
-    <section className="relative flex items-center justify-center text-center text-white overflow-hidden py-36">
+    <section className="relative flex items-center justify-center text-center text-white overflow-hidden">
       {heroBg && (
         <Image
           src={heroBg.imageUrl}
@@ -27,6 +27,12 @@ export function Hero() {
         <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg">
           The All-in-One Events Platform
         </h1>
+        <h2 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight mt-2">
+            <span>Join the </span>
+            <span className="text-primary drop-shadow-[0_0_10px_hsl(var(--primary))]">
+                Virtual Expo
+            </span>
+        </h2>
         <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-foreground/80 font-light">
           A flexible platform built for any type of event.
         </p>
