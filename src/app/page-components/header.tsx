@@ -535,9 +535,34 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const [showHeader, setShowHeader] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        setShowHeader(false); // Scrolling down
+      } else {
+        setShowHeader(true); // Scrolling up
+      }
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className={cn(
+        "sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-300",
+        {
+          '-translate-y-full': !showHeader,
+        }
+      )}>
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <span className="text-2xl font-bold font-headline text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]">
@@ -566,7 +591,7 @@ export function Header() {
               <Search className="h-5 w-5" />
               <span className="sr-only">Search</span>
             </Button>
-          <Button variant="outline" className="border-accent text-accent hover:bg-accent/10 hover:text-accent">
+          <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 hover:text-primary">
             Login
           </Button>
           <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
@@ -656,20 +681,25 @@ export function Header() {
                           <span>Resources</span>
                         </AccordionTrigger>
                         <AccordionContent className="pl-8 text-sm">
-                          <ul className="space-y-1">
-                           {Object.values(resourcesSections).flat().map((item, index) => {
-                             if (item.isSeparator) return null;
-                             const Icon = item.icon;
-                             return (
-                             <li key={index}>
-                              <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                <Icon className="h-4 w-4 text-primary flex-shrink-0" />
-                                <span>{item.title}</span>
-                              </a>
-                              </li>
-                            );
-                           })}
-                            </ul>
+                           {Object.entries(resourcesSections).map(([sectionTitle, items]) => (
+                            <div key={sectionTitle} className="mt-2">
+                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
+                              <ul className="space-y-1">
+                              {items.map((item, index) => {
+                                if (item.isSeparator) return null;
+                                const Icon = item.icon;
+                                return (
+                                  <li key={index}>
+                                    <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                      <Icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                      <span>{item.title}</span>
+                                    </a>
+                                  </li>
+                                );
+                              })}
+                              </ul>
+                            </div>
+                          ))}
                         </AccordionContent>
                       </AccordionItem>
                     </Accordion>
@@ -687,7 +717,7 @@ export function Header() {
                     ))}
                   </nav>
                   <div className="mt-auto space-y-4 pt-6">
-                     <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10 hover:text-accent">Login</Button>
+                     <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/10 hover:text-primary">Login</Button>
                      <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
                        <Link href="/request-demo">Request a Demo</Link>
                      </Button>
