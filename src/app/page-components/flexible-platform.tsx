@@ -31,7 +31,7 @@ export function FlexiblePlatform() {
             <div className="container mx-auto px-4">
                 
 
-                <Tabs defaultValue="registration" className="mt-12 w-full">
+                <Tabs defaultValue="registration" className="mt-0 w-full">
                     <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 h-auto">
                         {tabs.map(tab => (
                             <TabsTrigger key={tab.value} value={tab.value} className="text-xs sm:text-sm py-2">
