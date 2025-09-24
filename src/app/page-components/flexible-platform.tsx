@@ -27,7 +27,7 @@ export function FlexiblePlatform() {
     const ticketUi = findImage('ticket-ui');
     
     return (
-        <section className="py-20 bg-background text-center">
+        <section className="pt-8 pb-20 bg-background text-center">
             <div className="container mx-auto px-4">
                 
 
