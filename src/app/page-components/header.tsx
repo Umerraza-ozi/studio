@@ -637,10 +637,16 @@ export function Header() {
                         <AccordionContent className="pl-8 text-sm">
                           {Object.entries(platformSections).map(([sectionTitle, items]) => (
                             <div key={sectionTitle} className="mt-2">
-                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
+                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle === 'Event Platform & Essentials' ? 'Event Platform' : sectionTitle}</h4>
                               <ul className="space-y-1">
                               {items.map((item, index) => {
-                                if (item.isSeparator) return <DropdownMenuSeparator key={`sep-mob-${index}`} className="my-2" />;
+                                if (item.isSeparator) {
+                                  return (
+                                    <div key={`sep-mob-${index}`} className="pt-2">
+                                      <h4 className="font-semibold text-muted-foreground mb-1">Platform Essentials</h4>
+                                    </div>
+                                  );
+                                }
                                 return (
                                   <li key={item.title}>
                                     <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
@@ -686,25 +692,15 @@ export function Header() {
                           <span>Resources</span>
                         </AccordionTrigger>
                         <AccordionContent className="pl-8 text-sm">
-                           {Object.entries(resourcesSections).map(([sectionTitle, items]) => (
-                            <div key={sectionTitle} className="mt-2">
-                              <h4 className="font-semibold text-muted-foreground mb-1">{sectionTitle}</h4>
-                              <ul className="space-y-1">
-                              {items.map((item, index) => {
-                                if (item.isSeparator) return null;
-                                const Icon = item.icon;
-                                return (
-                                  <li key={index}>
-                                    <a href="#" className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
-                                      <Icon className="h-4 w-4 text-primary flex-shrink-0" />
-                                      <span>{item.title}</span>
-                                    </a>
-                                  </li>
-                                );
-                              })}
-                              </ul>
-                            </div>
-                          ))}
+                           {Object.values(resourcesSections).flat().map((item, index) => {
+                            const Icon = item.icon;
+                            return (
+                              <a href="#" key={index} className="flex items-center gap-2 p-1 rounded-md hover:bg-accent">
+                                <Icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                <span>{item.title}</span>
+                              </a>
+                            );
+                          })}
                         </AccordionContent>
                       </AccordionItem>
                     </Accordion>
