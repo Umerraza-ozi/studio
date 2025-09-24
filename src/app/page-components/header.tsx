@@ -551,8 +551,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 transition-all duration-300 ease-in-out',
-        isScrolled ? 'shadow-lg' : ''
+        'sticky top-0 w-full border-b border-transparent bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 transition-all duration-300 ease-in-out',
+        isScrolled ? 'shadow-lg border-border/40' : ''
       )}
     >
       <div className={cn('container mx-auto px-4 flex items-center justify-between transition-all duration-300 ease-in-out', isScrolled ? 'h-16' : 'h-20')}>
