@@ -39,9 +39,6 @@ export function FlexiblePlatform() {
                 <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4 max-w-2xl mx-auto">
                     <Input type="email" placeholder="Your Work Email*" className="text-base" />
                     <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto">Request Demo</Button>
-                     <Button variant="link" className="text-accent hover:text-accent/90 text-base font-semibold w-full sm:w-auto justify-center">
-                        Watch vFairs in Action <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
                 </div>
 
                 <Tabs defaultValue="registration" className="mt-12 w-full">
