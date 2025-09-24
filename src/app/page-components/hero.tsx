@@ -23,7 +23,7 @@ export function Hero() {
       )}
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
 
-      <div className="relative z-10 container mx-auto px-4">
+      <div className="relative z-10 container mx-auto px-4" style={{ paddingTop: '150px', paddingBottom: '150px' }}>
         <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg">
           The All-in-One Events Platform
         </h1>
@@ -35,7 +35,7 @@ export function Hero() {
               <Input type="email" placeholder="Your Work Email*" className="text-base h-12 flex-grow" />
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 w-full sm:w-auto">Request Demo</Button>
               <Button size="lg" variant="outline" className="text-primary border-primary hover:bg-primary/10 hover:text-primary h-12 w-full sm:w-auto">
-                  Contact Sales
+                  Watch ExpoVerse in Action
               </Button>
           </div>
         </div>
