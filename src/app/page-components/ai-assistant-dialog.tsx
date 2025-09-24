@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -61,9 +62,9 @@ export function AiAssistantDialog() {
       <DialogTrigger asChild>
         <Button
           variant="default"
-          className="rounded-full w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-400 p-0 shadow-lg hover:scale-110 transition-transform duration-300"
+          className="rounded-full w-20 h-20 bg-primary p-0 shadow-lg hover:scale-110 transition-transform duration-300 hover:bg-primary/90"
         >
-          <Bot className="h-8 w-8 text-white" />
+          <Bot className="h-10 w-10 text-primary-foreground" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[625px] glassmorphism">
