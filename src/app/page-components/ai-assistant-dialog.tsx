@@ -60,11 +60,10 @@ export function AiAssistantDialog() {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="outline"
-          className="border-accent text-accent hover:bg-accent/10 hover:text-accent transition-all duration-300 ease-in-out hover:shadow-[0_0_15px_2px_hsl(var(--accent))]"
+          variant="default"
+          className="rounded-full w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-400 p-0 shadow-lg hover:scale-110 transition-transform duration-300"
         >
-          <Bot className="mr-2" />
-          AI Assist
+          <Bot className="h-8 w-8 text-white" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[625px] glassmorphism">

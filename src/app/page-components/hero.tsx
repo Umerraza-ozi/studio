@@ -38,11 +38,6 @@ export function Hero() {
                   Contact Sales
               </Button>
           </div>
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Search className="w-4 h-4" />
-            <span>Looking for something else?</span>
-            <AiAssistantDialog />
-          </div>
         </div>
       </div>
       <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent"></div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import './globals.css';
+import { AiAssistantDialog } from './page-components/ai-assistant-dialog';
 
 export const metadata: Metadata = {
   title: 'ExpoVerse',
@@ -25,6 +26,9 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         {children}
+        <div className="fixed bottom-8 right-8 z-50">
+          <AiAssistantDialog />
+        </div>
         <Toaster />
       </body>
     </html>
