@@ -10,7 +10,7 @@ export function Hero() {
   const heroBg = findImage('hero-background');
 
   return (
-    <section className="relative h-[60dvh] min-h-[450px] flex items-center justify-center text-center text-white overflow-hidden">
+    <section className="relative flex items-center justify-center text-center text-white overflow-hidden py-25">
       {heroBg && (
         <Image
           src={heroBg.imageUrl}
