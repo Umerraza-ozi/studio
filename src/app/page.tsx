@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-dvh bg-background overflow-x-hidden">
       <Header />
-      <main className="flex-grow">
+      <main className="flex-grow pt-20">
         <Hero />
         <FlexiblePlatform />
         <StatsBar />
@@ -24,3 +24,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

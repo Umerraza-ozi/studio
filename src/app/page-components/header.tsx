@@ -540,10 +540,10 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 10);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -552,11 +552,11 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 transition-all duration-300 ease-in-out',
-        isScrolled ? 'shadow-lg border-b border-border/40' : 'border-b border-transparent'
+        'fixed top-0 w-full z-50 transition-all duration-300',
+        isScrolled ? 'bg-background/80 backdrop-blur-sm shadow-md' : 'bg-transparent'
       )}
     >
-      <div className={cn('container mx-auto px-4 flex items-center justify-between transition-all duration-300 ease-in-out', isScrolled ? 'h-16' : 'h-20')}>
+      <div className={cn('container mx-auto px-4 flex items-center justify-between transition-all duration-300', isScrolled ? 'h-16' : 'h-20')}>
         <Link href="/" className="flex items-center space-x-2">
           <span className="text-2xl font-bold font-headline text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]">
             ExpoVerse
@@ -722,5 +722,7 @@ export function Header() {
     </header>
   );
 }
+
+    
 
     
