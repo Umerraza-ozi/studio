@@ -32,14 +32,6 @@ export function FlexiblePlatform() {
                 <h2 className="text-4xl md:text-5xl font-bold font-headline mb-4">
                     A Flexible Platform Built For Any Type Of Event
                 </h2>
-                <p className="text-lg text-muted-foreground max-w-4xl mx-auto">
-                    Host any event you can dream of with flexible event apps, virtual events, badge printing, event registration, and experience dedicated support that goes above and beyond every time.
-                </p>
-
-                <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4 max-w-2xl mx-auto">
-                    <Input type="email" placeholder="Your Work Email*" className="text-base" />
-                    <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto">Request Demo</Button>
-                </div>
 
                 <Tabs defaultValue="registration" className="mt-12 w-full">
                     <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 h-auto">
