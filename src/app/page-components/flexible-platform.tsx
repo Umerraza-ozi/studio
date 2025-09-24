@@ -29,9 +29,7 @@ export function FlexiblePlatform() {
     return (
         <section className="py-20 bg-background text-center">
             <div className="container mx-auto px-4">
-                <h2 className="text-4xl md:text-5xl font-bold font-headline mb-4">
-                    A Flexible Platform Built For Any Type Of Event
-                </h2>
+                
 
                 <Tabs defaultValue="registration" className="mt-12 w-full">
                     <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 h-auto">
