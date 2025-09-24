@@ -24,12 +24,12 @@ export function Hero() {
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
 
       <div className="relative z-10 container mx-auto px-4 py-16 sm:py-20">
-        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg text-transparent bg-clip-text blur-[1px]">
+        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg text-primary">
           The All-in-One Events Platform
         </h1>
         <h2 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight mt-2">
-            <span className="text-transparent bg-clip-text blur-[1px]">Join the </span>
-            <span className="text-primary drop-shadow-[0_0_10px_hsl(var(--primary))]">
+            <span className="text-primary">Join the </span>
+            <span className="text-accent drop-shadow-[0_0_10px_hsl(var(--accent))]">
                 Virtual Expo
             </span>
         </h2>
@@ -40,13 +40,13 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row items-center gap-4">
               <Input type="email" placeholder="Your Work Email*" className="text-base h-12 flex-grow" />
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 w-full sm:w-auto">Request Demo</Button>
-              <Button size="lg" variant="outline" className="text-primary border-primary hover:bg-primary/10 hover:text-primary h-12 w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="text-accent border-accent hover:bg-accent/10 hover:text-accent h-12 w-full sm:w-auto">
                   Watch ExpoVerse in Action
               </Button>
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent"></div>
+      <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-background to-transparent"></div>
     </section>
   );
 }
