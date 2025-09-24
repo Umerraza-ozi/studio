@@ -537,9 +537,44 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const headerRef = useRef<HTMLElement>(null);
+
+
+  const controlHeader = () => {
+    if (typeof window !== 'undefined') {
+      // We need a threshold to prevent the header from disappearing on small scrolls
+      const threshold = headerRef.current ? headerRef.current.offsetHeight : 80;
+      if (window.scrollY > lastScrollY && window.scrollY > threshold) { // if scroll down & past header
+        setIsVisible(false);
+      } else { // if scroll up
+        setIsVisible(true);
+      }
+      setLastScrollY(window.scrollY);
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('scroll', controlHeader);
+
+      // cleanup function
+      return () => {
+        window.removeEventListener('scroll', controlHeader);
+      };
+    }
+  }, [lastScrollY]);
+
 
   return (
-    <header className="sticky top-0 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50">
+    <header
+      ref={headerRef}
+      className={cn(
+        'sticky w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 transition-all duration-300',
+        isVisible ? 'top-0' : '-top-20'
+      )}
+    >
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <span className="text-2xl font-bold font-headline text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]">
