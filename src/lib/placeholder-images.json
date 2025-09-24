@@ -383,6 +383,18 @@
       "description": "Gartner Magic Quadrant report cover",
       "imageUrl": "https://images.unsplash.com/photo-1583324113626-4e3516cca697?w=400&q=80",
       "imageHint": "report cover"
+    },
+    {
+      "id": "registration-ui",
+      "description": "A UI for a form builder in an event management platform.",
+      "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/2f183769-9231-4c12-8ac9-328d0859b1db.png",
+      "imageHint": "form builder"
+    },
+    {
+      "id": "ticket-ui",
+      "description": "A UI for event registration and ticket selection.",
+      "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/69f532a3-255d-4f1e-879e-4e4f575de2f7.png",
+      "imageHint": "event registration"
     }
   ]
 }

@@ -6,6 +6,7 @@ import { TrendingPromotions } from './page-components/trending-promotions';
 import { CompanyDirectory } from './page-components/company-directory';
 import { StatsBar } from './page-components/stats-bar';
 import { Footer } from './page-components/footer';
+import { FlexiblePlatform } from './page-components/flexible-platform';
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         <StatsBar />
+        <FlexiblePlatform />
         <LiveNowCarousel />
         <TrendingPromotions />
         <CompanyDirectory />
