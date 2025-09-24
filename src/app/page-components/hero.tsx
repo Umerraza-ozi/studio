@@ -29,7 +29,7 @@ export function Hero() {
         </h1>
         <h2 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight mt-2">
             <span className="text-primary">Join the </span>
-            <span className="text-accent">
+            <span className="text-accent drop-shadow-[0_0_8px_hsl(var(--accent))]">
                 Virtual Expo
             </span>
         </h2>
@@ -46,7 +46,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-background to-transparent"></div>
     </section>
   );
 }
