@@ -24,12 +24,12 @@ export function Hero() {
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
 
       <div className="relative z-10 container mx-auto px-4 py-16 sm:py-20">
-        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg text-primary">
+        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight text-primary">
           The All-in-One Events Platform
         </h1>
         <h2 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight mt-2">
             <span className="text-primary">Join the </span>
-            <span className="text-accent drop-shadow-[0_0_10px_hsl(var(--accent))]">
+            <span className="text-accent">
                 Virtual Expo
             </span>
         </h2>
