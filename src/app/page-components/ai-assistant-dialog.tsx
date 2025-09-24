@@ -70,7 +70,7 @@ export function AiAssistantDialog() {
       <DialogContent className="sm:max-w-[625px] glassmorphism">
         <DialogHeader>
           <DialogTitle className="flex items-center font-headline text-2xl">
-            <Sparkles className="mr-2 h-6 w-6 text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]" />
+            <Sparkles className="mr-2 h-6 w-6 text-primary" />
             Expo AI Assistant
           </DialogTitle>
           <DialogDescription>
@@ -125,7 +125,7 @@ export function AiAssistantDialog() {
           <Button
             onClick={getSuggestions}
             disabled={loading}
-            className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 ease-in-out hover:shadow-[0_0_15px_2px_hsl(var(--primary))]"
+            className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {loading ? (
               <>

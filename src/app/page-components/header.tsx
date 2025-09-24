@@ -558,7 +558,7 @@ export function Header() {
     >
       <div className={cn('container mx-auto px-4 flex items-center justify-between transition-all duration-300', isScrolled ? 'h-16' : 'h-20')}>
         <Link href="/" className="flex items-center space-x-2">
-          <span className="text-2xl font-bold font-headline text-primary drop-shadow-[0_0_5px_hsl(var(--primary))]">
+          <span className="text-2xl font-bold font-headline text-primary">
             ExpoVerse
           </span>
         </Link>

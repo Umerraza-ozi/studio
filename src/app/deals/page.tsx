@@ -41,8 +41,8 @@ export default function DealsPage() {
                       )}
                       <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black/80 to-transparent"></div>
                       <div className="absolute bottom-4 left-4">
-                        <h3 className="text-lg font-bold text-white drop-shadow-md">{promo.title}</h3>
-                        <p className="text-sm text-white/80 drop-shadow-md">{promo.company}</p>
+                        <h3 className="text-lg font-bold text-white">{promo.title}</h3>
+                        <p className="text-sm text-white/80">{promo.company}</p>
                       </div>
                     </CardHeader>
                     <CardContent className="flex-grow p-6 flex flex-col justify-center items-center space-y-4">
@@ -50,7 +50,7 @@ export default function DealsPage() {
                       <Countdown endDate={promo.endDate} />
                     </CardContent>
                     <CardFooter className="p-6 pt-0">
-                      <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300 ease-in-out hover:shadow-[0_0_15px_2px_hsl(var(--accent))]">
+                      <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                         <Tag className="mr-2 h-4 w-4" />
                         Claim Deal
                       </Button>

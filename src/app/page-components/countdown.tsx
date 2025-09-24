@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -61,7 +62,7 @@ export function Countdown({ endDate }: { endDate: Date }) {
 
     timerComponents.push(
       <div key={interval} className="flex flex-col items-center">
-        <span className="text-lg md:text-xl font-bold text-accent drop-shadow-[0_0_4px_hsl(var(--accent))]">
+        <span className="text-lg md:text-xl font-bold text-accent">
           {String(timeLeft[interval as keyof TimeLeft]).padStart(2, '0')}
         </span>
         <span className="text-xs uppercase text-muted-foreground">{interval}</span>

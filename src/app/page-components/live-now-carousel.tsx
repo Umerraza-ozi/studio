@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
@@ -45,7 +46,7 @@ export function LiveNowCarousel() {
                             {image && <AvatarImage src={image.imageUrl} alt={exhibitor.name} data-ai-hint={image.imageHint} />}
                             <AvatarFallback>{exhibitor.name.charAt(0)}</AvatarFallback>
                           </Avatar>
-                           <span className="absolute bottom-1 right-1 block rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground shadow-[0_0_8px_hsl(var(--accent))]">
+                           <span className="absolute bottom-1 right-1 block rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
                             LIVE
                           </span>
                         </div>
