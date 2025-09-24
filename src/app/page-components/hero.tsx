@@ -23,7 +23,7 @@ export function Hero() {
       )}
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
 
-      <div className="relative z-10 container mx-auto px-4" style={{ paddingTop: '150px', paddingBottom: '150px' }}>
+      <div className="relative z-10 container mx-auto px-4 py-24 sm:py-32">
         <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter leading-tight drop-shadow-lg">
           The All-in-One Events Platform
         </h1>
