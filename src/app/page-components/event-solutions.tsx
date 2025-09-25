@@ -1,19 +1,103 @@
 
 
+'use client';
+
+import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
 import { eventSolutions, findImage } from '@/lib/data';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+const CarouselControls = ({
+  api,
+  scrollPrev,
+  scrollNext,
+  selectedIndex,
+  scrollSnaps,
+}: {
+  api: CarouselApi;
+  scrollPrev: () => void;
+  scrollNext: () => void;
+  selectedIndex: number;
+  scrollSnaps: number[];
+}) => {
+  const onDotButtonClick = useCallback(
+    (index: number) => {
+      api?.scrollTo(index);
+    },
+    [api]
+  );
+  return (
+    <div className="flex items-center justify-center gap-4 mt-8">
+      <Button
+        onClick={scrollPrev}
+        variant="outline"
+        size="icon"
+        className="rounded-full bg-white shadow-md w-12 h-12"
+      >
+        <ChevronLeft className="h-6 w-6" />
+      </Button>
+      <div className="flex items-center justify-center gap-2">
+        {scrollSnaps.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => onDotButtonClick(index)}
+            className={cn(
+              'w-3 h-3 rounded-full transition-colors',
+              index === selectedIndex ? 'bg-primary' : 'bg-gray-300'
+            )}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+      <Button
+        onClick={scrollNext}
+        variant="outline"
+        size="icon"
+        className="rounded-full bg-white shadow-md w-12 h-12"
+      >
+        <ChevronRight className="h-6 w-6" />
+      </Button>
+    </div>
+  );
+};
 
 export function EventSolutions() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const scrollPrev = useCallback(() => api?.scrollPrev(), [api]);
+  const scrollNext = useCallback(() => api?.scrollNext(), [api]);
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    setScrollSnaps(api.scrollSnapList());
+    setCurrent(api.selectedScrollSnap());
+
+    const onSelect = () => {
+      setCurrent(api.selectedScrollSnap());
+    };
+
+    api.on('select', onSelect);
+
+    return () => {
+      api.off('select', onSelect);
+    };
+  }, [api]);
+
   return (
     <section className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -27,6 +111,7 @@ export function EventSolutions() {
           </p>
         </div>
         <Carousel
+          setApi={setApi}
           opts={{
             align: 'start',
             loop: true,
@@ -70,10 +155,15 @@ export function EventSolutions() {
               );
             })}
           </CarouselContent>
-          <div className='hidden lg:block'>
-            <CarouselPrevious className=" -left-4" />
-            <CarouselNext className=" -right-4" />
-          </div>
+          {api && (
+            <CarouselControls
+              api={api}
+              scrollPrev={scrollPrev}
+              scrollNext={scrollNext}
+              selectedIndex={current}
+              scrollSnaps={scrollSnaps}
+            />
+          )}
         </Carousel>
       </div>
     </section>
