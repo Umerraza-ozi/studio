@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function CompanyDirectory() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-24 bg-background/50">
       <div className="container mx-auto px-4">
         <SectionHeader
           title="Company Directory"
