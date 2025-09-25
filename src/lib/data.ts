@@ -51,6 +51,27 @@ export const eventSolutions = [
     description: 'Run virtual & in-person job fairs to hire top talent or induct new joiners with an onboarding fair.',
     links: ['In-Person Career Fair', 'Virtual Job Fair'],
     imageId: 'event-solution-3'
+  },
+  {
+    id: 'solution-4',
+    title: 'Corporate & Internal Events',
+    description: 'Encourage learning, communication & collaboration b/w teams via virtual or onsite corporate events & benefits fairs.',
+    links: ['Corporate Events', 'Internal Events'],
+    imageId: 'event-solution-4'
+  },
+  {
+    id: 'solution-5',
+    title: 'Onboarding & Trainings',
+    description: 'Deliver effective workshops, seminars and onboarding & training sessions, onsite or virtual, with ease.',
+    links: ['Virtual Onboarding Fair', 'Virtual Benefits Fair'],
+    imageId: 'event-solution-5'
+  },
+  {
+    id: 'solution-6',
+    title: 'Open Days & College Fairs',
+    description: 'Connect students with employers with a college fair or promote your institution with an online/in-person open day.',
+    links: ['In-Person College Fair', 'Virtual Open Day'],
+    imageId: 'event-solution-6'
   }
 ];
 

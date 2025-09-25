@@ -449,6 +449,24 @@
       "description": "People networking at a job fair",
       "imageUrl": "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqJTIwZmFpcnxlbnwwfHx8fDE3NTg3ODMwMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "job fair"
+    },
+    {
+      "id": "event-solution-4",
+      "description": "A corporate event with a presenter and audience",
+      "imageUrl": "https://images.unsplash.com/photo-1560439514-4e9645039924?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3Jwb3JhdGUlMjBldmVudHxlbnwwfHx8fDE3NTg3MDE0OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate event"
+    },
+    {
+      "id": "event-solution-5",
+      "description": "A person on a video call on a laptop for onboarding",
+      "imageUrl": "https://images.unsplash.com/photo-1610945559644-0f6a9e612ae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbmJvYXJkaW5nJTIwdHJhaW5pbmd8ZW58MHx8fHwxNzU4Nzg2ODc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "onboarding training"
+    },
+    {
+      "id": "event-solution-6",
+      "description": "Students at a college fair",
+      "imageUrl": "https://images.unsplash.com/photo-1549133445-3e03f08b4fdc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwZmFpcnxlbnwwfHx8fDE3NTg3ODY4NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "college fair"
     }
   ]
 }
