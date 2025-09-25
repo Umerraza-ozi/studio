@@ -9,6 +9,7 @@ import { StatsBar } from './page-components/stats-bar';
 import { Footer } from './page-components/footer';
 import { FlexiblePlatform } from './page-components/flexible-platform';
 import { EventManagement } from './page-components/event-management';
+import { LiveNowCarousel } from './page-components/live-now-carousel';
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <StatsBar />
         <EventManagement />
         <EventSolutions />
+        <LiveNowCarousel />
         <TrendingPromotions />
         <CompanyDirectory />
       </main>
@@ -27,8 +29,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-
-
