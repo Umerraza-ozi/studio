@@ -53,11 +53,11 @@ export function EventSolutions() {
                         </div>
                       )}
                       <CardContent className="p-6 flex-grow flex flex-col bg-card relative -mt-16 z-10 rounded-t-2xl">
-                        <h3 className="text-2xl font-bold text-white">{solution.title}</h3>
-                        <p className="text-white/90 mt-2 flex-grow">{solution.description}</p>
+                        <h3 className="text-2xl font-bold text-foreground">{solution.title}</h3>
+                        <p className="text-muted-foreground mt-2 flex-grow">{solution.description}</p>
                         <div className="mt-4 space-y-3 border-t border-border/20 pt-4">
                             {solution.links.map(link => (
-                                <Link href="#" key={link} className="flex items-center justify-between text-white hover:text-primary transition-colors">
+                                <Link href="#" key={link} className="flex items-center justify-between text-foreground hover:text-primary transition-colors">
                                     <span>{link}</span>
                                     <ChevronRight className="w-5 h-5" />
                                 </Link>
