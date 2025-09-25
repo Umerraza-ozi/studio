@@ -12,6 +12,21 @@ const features = [
     imageId: 'event-management-1',
   },
   {
+    title: 'Virtual Events & Webinars',
+    description: 'Amaze online attendees with an immersive 3D experience. Engage them with webinars, exhibit halls, networking, gamification & more.',
+    imageId: 'virtual-events-webinars',
+  },
+  {
+    title: 'Exhibitor & Sponsor Portal',
+    description: 'Give your exhibitors and sponsors their own space to handle their content, track their meetings, and connect with attendees.',
+    imageId: 'exhibitor-sponsor-portal',
+  },
+  {
+    title: 'Speaker & Abstract Management',
+    description: 'Capture abstract submissions, configure review workflows, build agendas, and let speakers handle their profiles and schedules in one place.',
+    imageId: 'speaker-abstract-management',
+  },
+  {
     title: 'Event Apps & Lead Capture',
     description: "Elevate your attendees' onsite experience with branded mobile apps optimized for lead capture and networking.",
     imageId: 'event-management-2',
