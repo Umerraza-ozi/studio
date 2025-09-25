@@ -99,10 +99,10 @@ export function EventSolutions() {
   }, [api]);
 
   return (
-    <section className="py-12 bg-primary/5">
+    <section className="py-8 bg-background/50">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">
+          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">
             Event Solutions for the Entire Organization
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
