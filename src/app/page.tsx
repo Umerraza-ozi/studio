@@ -7,6 +7,7 @@ import { CompanyDirectory } from './page-components/company-directory';
 import { StatsBar } from './page-components/stats-bar';
 import { Footer } from './page-components/footer';
 import { FlexiblePlatform } from './page-components/flexible-platform';
+import { EventManagement } from './page-components/event-management';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <FlexiblePlatform />
         <StatsBar />
+        <EventManagement />
         <LiveNowCarousel />
         <TrendingPromotions />
         <CompanyDirectory />
@@ -26,3 +28,4 @@ export default function Home() {
 }
 
     
+

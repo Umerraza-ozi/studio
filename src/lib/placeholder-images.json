@@ -395,6 +395,24 @@
       "description": "A UI for event registration and ticket selection.",
       "imageUrl": "https://storage.googleapis.com/stabl-aec29.appspot.com/stablediffusion/69f532a3-255d-4f1e-879e-4e4f575de2f7.png",
       "imageHint": "event registration"
+    },
+    {
+      "id": "event-management-1",
+      "description": "Dark mode user conference interface",
+      "imageUrl": "https://images.unsplash.com/photo-1659035260002-11d486d6e9f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb25mZXJlbmNlJTIwdXNlci1pbnRlcmZhY2V8ZW58MHx8fHwxNzU4NzgyOTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "conference user-interface"
+    },
+    {
+      "id": "event-management-2",
+      "description": "A person holding a phone with an event app open",
+      "imageUrl": "https://images.unsplash.com/photo-1632965053624-eea7c66017de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxldmVudCUyMG1vYmlsZS1hcHB8ZW58MHx8fHwxNzU4NzgyOTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event mobile-app"
+    },
+    {
+      "id": "event-management-3",
+      "description": "A badge printing machine at an event check-in desk",
+      "imageUrl": "https://images.unsplash.com/photo-1609771377023-7a7480af949a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiYWRnZSUyMHByaW50aW5nfGVufDB8fHx8MTc1ODc4Mjk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "badge printing"
     }
   ]
 }
