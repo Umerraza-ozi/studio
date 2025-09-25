@@ -17,11 +17,11 @@ export function LiveNowCarousel() {
     <section className="py-8 sm:py-12 bg-background/50">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">
-            Who’s Live Now
+          <h2 className="text-3xl md:text-4xl font-bold font-headline">
+            <span className="text-foreground">Who’s</span> <span className="text-primary">Live Now</span>
           </h2>
           <p className="mt-3 text-lg text-muted-foreground">
-            Engage with industry leaders, participate in live Q&A sessions, and gain valuable insights.
+            Engage with industry leaders, participate in live Q&amp;A sessions, and gain valuable insights.
           </p>
         </div>
         <Carousel
