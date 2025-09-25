@@ -1,7 +1,8 @@
 
+
 import { Header } from './page-components/header';
 import { Hero } from './page-components/hero';
-import { LiveNowCarousel } from './page-components/live-now-carousel';
+import { EventSolutions } from './page-components/event-solutions';
 import { TrendingPromotions } from './page-components/trending-promotions';
 import { CompanyDirectory } from './page-components/company-directory';
 import { StatsBar } from './page-components/stats-bar';
@@ -18,7 +19,7 @@ export default function Home() {
         <FlexiblePlatform />
         <StatsBar />
         <EventManagement />
-        <LiveNowCarousel />
+        <EventSolutions />
         <TrendingPromotions />
         <CompanyDirectory />
       </main>
@@ -28,5 +29,6 @@ export default function Home() {
 }
 
     
+
 
 

@@ -30,6 +30,30 @@ export const stats = {
   liveSessions: 45,
 };
 
+export const eventSolutions = [
+  {
+    id: 'solution-1',
+    title: 'Conferences & Summits',
+    description: 'Host online & face-to-face conferences, fundraisers & galas to meet organization goals.',
+    links: ['In-Person Conferences', 'Virtual Conference'],
+    imageId: 'event-solution-1'
+  },
+  {
+    id: 'solution-2',
+    title: 'Trade Shows & Exhibitions',
+    description: 'Capture leads & generate revenue through trade shows, exhibitions & sponsored summits.',
+    links: ['In-Person Exhibitions', 'Virtual Trade Shows'],
+    imageId: 'event-solution-2'
+  },
+  {
+    id: 'solution-3',
+    title: 'Job & Career Fairs',
+    description: 'Run virtual & in-person job fairs to hire top talent or induct new joiners with an onboarding fair.',
+    links: ['In-Person Career Fair', 'Virtual Job Fair'],
+    imageId: 'event-solution-3'
+  }
+];
+
 export function findImage(id: string) {
   return PlaceHolderImages.find((img) => img.id === id);
 }
