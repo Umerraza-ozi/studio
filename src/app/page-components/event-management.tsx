@@ -2,14 +2,21 @@
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { findImage } from '@/lib/data';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const features = [
   {
     title: 'Event Registration & Ticketing',
     description: 'Launch custom-branded landing pages optimized to capture attendee registrations & payments.',
     imageId: 'event-management-1',
+    subFeatures: [
+      'Drag & Drop Registration Form Builder',
+      'Custom Domain & Branding',
+      'Multiple Ticket Types',
+      'Discount Codes & Vouchers',
+    ],
   },
   {
     title: 'Virtual Events & Webinars',
@@ -53,8 +60,9 @@ export function EventManagement() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
           {features.map((feature, index) => {
             const image = findImage(feature.imageId);
+            const isFirst = index === 0;
             return (
-              <Card key={index} className="bg-card overflow-hidden group">
+              <Card key={index} className="bg-card overflow-hidden group flex flex-col">
                 {image && (
                   <div className="overflow-hidden relative">
                     <Image
@@ -67,18 +75,33 @@ export function EventManagement() {
                     />
                   </div>
                 )}
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex-grow flex flex-col">
                   <h3 className="text-xl font-bold flex items-center justify-between">
                     {feature.title}
                     <Link href="#" className="opacity-0 group-hover:opacity-100 transition-opacity">
                       <ArrowRight className="w-6 h-6 text-primary" />
                     </Link>
                   </h3>
-                  <p className="text-muted-foreground mt-2">{feature.description}</p>
+                  <p className="text-muted-foreground mt-2 flex-grow">{feature.description}</p>
+                  {isFirst && feature.subFeatures && (
+                    <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+                      {feature.subFeatures.map((sub, i) => (
+                        <p key={i}>• {sub}</p>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             );
           })}
+        </div>
+        <div className="text-center mt-12 flex justify-center items-center gap-6">
+            <Button size="lg" asChild>
+                <Link href="/request-demo">Request Demo</Link>
+            </Button>
+            <Button variant="link" asChild className="text-accent hover:text-accent/90">
+                <Link href="#">Explore Platform <ChevronRight className="ml-1 h-5 w-5" /></Link>
+            </Button>
         </div>
       </div>
     </section>
